@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive English Lesson — Chapter 2</title>
+<style>
+:root{--ink:#202b3c;--muted:#64748b;--paper:#f6f8fc;--card:#fff;--line:#dce4ef;--blue:#2857c5;--blue2:#eaf0ff;--green:#18794e;--greenbg:#e7f7ee;--red:#b42318;--redbg:#fff0ee;--gold:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#182b55,#2857c5);color:white;padding:34px 20px 28px}
+.hero{max-width:1100px;margin:auto}header h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 8px}header p{margin:0;color:#e3eaff;max-width:720px}
+main{max-width:1100px;margin:24px auto;padding:0 16px 60px}.progress-wrap{display:flex;gap:14px;align-items:center;background:white;border:1px solid var(--line);padding:14px 16px;border-radius:14px;margin-bottom:18px}.progress{height:9px;background:#e5eaf3;border-radius:99px;overflow:hidden;flex:1}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:650}.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+section.lesson{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 6px 22px #1b31500a;margin-bottom:18px}section.lesson.active{display:block}h2{margin:0 0 5px;font-size:1.55rem}h3{margin:22px 0 8px} .sub{color:var(--muted);margin:0 0 20px}.note{background:var(--blue2);padding:12px 15px;border-radius:10px;margin:12px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.vocab{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.vocab strong{font-weight:700}.ru{color:var(--muted);text-align:right}.smallbtn,button.action{border:0;border-radius:9px;background:var(--blue);color:white;padding:9px 13px;cursor:pointer;font-weight:650}.smallbtn{padding:5px 9px;font-size:.85rem}.secondary{background:#edf1f7!important;color:var(--ink)!important}.question{border:1px solid var(--line);padding:14px;border-radius:12px;margin:11px 0}.question label{display:block;font-weight:650;margin-bottom:7px}.question input,.question select,.question textarea{width:100%;border:1px solid #c7d2e2;border-radius:8px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}.question textarea{min-height:92px;resize:vertical}.feedback{margin-top:8px;font-size:.93rem;font-weight:650}.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}.match-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.1fr);gap:10px;align-items:center;margin:9px 0}.match-row span{padding:9px 11px;background:#f4f6fb;border-radius:8px}.match-row select{width:100%;padding:9px;border:1px solid #c7d2e2;border-radius:8px;font:inherit}.story{font-size:1.04rem;line-height:2.2}.story input{display:inline-block;width:145px;max-width:100%;padding:5px 7px;border:1px solid #bac7d9;border-radius:6px;font:inherit;line-height:1.4}.story input.correct{border-color:var(--green);background:var(--greenbg)}.story input.incorrect{border-color:var(--red);background:var(--redbg)}.verb-table{width:100%;border-collapse:collapse;margin:12px 0}.verb-table th,.verb-table td{border:1px solid var(--line);padding:9px;text-align:left}.verb-table th{background:#f2f5fb}.sample{display:none;background:#f4f7fc;border-left:4px solid var(--blue);padding:14px;border-radius:8px;margin-top:10px}.sample.show{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.footnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}.footnav button{padding:11px 16px}.pill{font-size:.83rem;background:#eef2f8;border-radius:99px;padding:4px 9px;color:#4a5a72}
+@media(max-width:600px){.match-row{grid-template-columns:1fr}.story input{width:125px}.progress-wrap{align-items:flex-start;flex-direction:column}.progress{width:100%;flex:auto}}
+@media print{header{background:white;color:black;padding:15px}header p{color:#333}.tabs,.progress-wrap,.actions,.footnav,.smallbtn{display:none!important}section.lesson{display:block!important;box-shadow:none;page-break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="hero"><h1>Chapter 2 · Interactive English Lesson</h1><p>Vocabulary, phrase matching, gap fills, irregular verbs, a reading task, and a guided retelling. Work through each activity, check your answers, and track your progress.</p></div></header>
+<main>
+<div class="progress-wrap"><strong id="progressText">0 of 6 sections checked</strong><div class="progress" aria-label="Lesson progress"><span id="progressBar"></span></div><button class="smallbtn secondary" onclick="resetAll()">Reset lesson</button></div>
+<nav class="tabs" aria-label="Lesson sections">
+<button class="active" data-tab="0">1 · Vocabulary</button><button data-tab="1">2 · Match phrases</button><button data-tab="2">3 · Fill gaps</button><button data-tab="3">4 · Irregular verbs</button><button data-tab="4">5 · Reading</button><button data-tab="5">6 · Retell</button>
+</nav>
+<section class="lesson active" id="s0">
+<h2>1. Read and translate the chapter</h2><p class="sub">Study the vocabulary list. Use the search box to find a word, or hide/reveal the Russian translations to test yourself.</p>
+<div class="question"><label for="vsearch">Search vocabulary</label><input id="vsearch" placeholder="Type an English or Russian word…" oninput="filterVocab()"></div>
+<p><button class="action secondary" onclick="toggleTranslations()" id="translationToggle">Hide Russian translations</button> <span class="pill">33 vocabulary items</span></p>
+<div class="grid" id="vocabGrid"></div>
+<div class="note"><strong>Study tip:</strong> Read the English word aloud, say the Russian meaning, then cover the translation and try again.</div>
+<div class="actions"><button class="action" onclick="markSection(0)">Mark vocabulary reviewed</button></div>
+</section>
+<section class="lesson" id="s1">
+<h2>2. Match the phrases and their translation</h2><p class="sub">Choose the English translation that matches each Russian phrase.</p>
+<div id="phraseMatches"></div><div class="actions"><button class="action" onclick="checkPhrases()">Check answers</button><button class="action secondary" onclick="resetPhrases()">Try again</button></div><div id="phraseFeedback" class="feedback" aria-live="polite"></div>
+</section>
+<section class="lesson" id="s2">
+<h2>3. Fill in the gaps with the correct words</h2><p class="sub">Word bank: <strong>wrong · frightened · steps · noise · river · conversation · thoughts</strong>. Use each word once.</p>
+<div id="gapQuestions"></div><div class="actions"><button class="action" onclick="checkGaps()">Check answers</button><button class="action secondary" onclick="resetGaps()">Try again</button></div><div id="gapFeedback" class="feedback" aria-live="polite"></div>
+</section>
+<section class="lesson" id="s3">
+<h2>4. Match the irregular verbs</h2><p class="sub">Match each first form with its second and third forms. These are the verbs from the chapter exercise.</p>
+<div id="verbMatches"></div><div class="actions"><button class="action" onclick="checkVerbs()">Check answers</button><button class="action secondary" onclick="resetVerbs()">Try again</button></div><div id="verbFeedback" class="feedback" aria-live="polite"></div>
+<h3>Quick reference</h3><p class="muted">Review all three forms after checking your answers.</p><div id="verbReference"></div>
+</section>
+<section class="lesson" id="s4">
+<h2>5. Complete the sentences with the correct words</h2><p class="sub">The Stranger by the River · Fill each blank using the Russian cue in parentheses. Spelling and sensible verb forms matter.</p>
+<div class="note">Read the whole sentence before filling the blank. Some answers need more than one word.</div>
+<div class="story" id="storyText"></div>
+<div class="actions"><button class="action" onclick="checkStory()">Check answers</button><button class="action secondary" onclick="showStoryAnswers()">Show answers</button><button class="action secondary" onclick="resetStory()">Clear blanks</button></div><div id="storyFeedback" class="feedback" aria-live="polite"></div>
+</section>
+<section class="lesson" id="s5">
+<h2>6. Retell the chapter</h2><p class="sub">Use the six-part plan and the prompts from the worksheet. Write a few sentences for each part, then compare with the optional sample prompts.</p>
+<div class="note">Use the words in brackets as reminders of verbs or ideas to include. Your retelling can be different from the sample as long as it follows the plan.</div>
+<div id="retellPrompts"></div>
+<div class="actions"><button class="action" onclick="saveRetell()">Check retelling length</button><button class="action secondary" onclick="toggleSamples()">Show/hide sample outline</button></div><div id="retellFeedback" class="feedback" aria-live="polite"></div>
+<div class="sample" id="retellSample"><strong>Sample outline (use as a guide, not the only possible answer)</strong><ol><li><strong>The conversation between Uncas and Chingachgook:</strong> They end their conversation and listen carefully. One puts his ear to the ground and hears something; they can see what is happening.</li><li><strong>The meeting with Duncan, Magua and the girls:</strong> Duncan and the others meet; they call themselves friends. They look at one another and laugh, and someone can show the way.</li><li><strong>The wrong way:</strong> They look at the route and think about it. Magua wants to kill; he sees a face and reads the thoughts.</li><li><strong>Magua ran away:</strong> Someone shouts. Magua runs into the others, takes a gun, shoots, and runs away.</li><li><strong>The decision to go by canoe:</strong> They have to leave the horses, walk down the river, find shelter under some trees, and sit at the back of a canoe.</li><li><strong>The river and the girls:</strong> The river is wide and moves very fast. The girls are frightened.</li></ol><p class="muted">This is a scaffold based on the plan words in the worksheet; the source does not provide a full model retelling.</p></div>
+</section>
+<div class="footnav"><button class="action secondary" id="prevBtn" onclick="moveTab(-1)">← Previous</button><button class="action" id="nextBtn" onclick="moveTab(1)">Next section →</button></div>
+</main>
+<script>
+const vocab=[
+["Sudden","Внезапно"],["Noise","Шум"],["Conversation","Разговор"],["Look up","Посмотреть вверх"],["Son","Сын"],["Answer","Ответить"],["Find","Находить"],["Send out","Выдворить"],["Put to the ground","Опустить на землю"],["Hear","Услышать"],["Step","Шаг"],["Who","Кто"],["Gun","Пистолет"],["Across","Поперек"],["Laugh","Смеяться/смех"],["Wrong","Неправильный/ошибочный"],["Dark","Темный/темнота"],["Already","Уже"],["Thought","Мысль"],["Shout","Кричать"],["Loudly","Громко"],["Shoot","Стрелять"],["Canoe","Каноэ (вид лодки)"],["Walk down","Спуститься"],["River","Река"],["Push","Толкнуть"],["Wide","Широкий"],["Fast","Быстрый"],["Dangerous","Опасный"],["Move","Двигаться/движение"],["Quickly","Быстро"],["(to be) frightened","Быть напуганным"],["Die","Умирать"]];
+let showRu=true, activeTab=0; const checked=new Set();
+function renderVocab(){const q=(document.getElementById('vsearch')?.value||'').toLowerCase();document.getElementById('vocabGrid').innerHTML=vocab.filter(v=>v.join(' ').toLowerCase().includes(q)).map(v=>`<div class="vocab"><strong>${esc(v[0])}</strong><span class="ru" style="display:${showRu?'':'none'}">${esc(v[1])}</span></div>`).join('')||'<p>No matching words.</p>'}
+function filterVocab(){renderVocab()} function toggleTranslations(){showRu=!showRu;document.getElementById('translationToggle').textContent=showRu?'Hide Russian translations':'Show Russian translations';renderVocab()}
+const phrases=[
+["Внезапный шум","Sudden noise"],["Закончить разговор","End the conversation"],["Посмотреть вверх","Look up"],["Услышать шаги","Hear the steps"],["Неверный путь","The wrong way"],["Прочитать мысли","Read thoughts"],["Убежать","Run away"],["Спуститься пешком к реке","Walk down the river"],["Двигаться быстро","Move quickly"],["Умереть в реке","Die in the river"]];
+function renderPhrases(){const opts=phrases.map(p=>p[1]).sort((a,b)=>a.localeCompare(b));document.getElementById('phraseMatches').innerHTML=phrases.map((p,i)=>`<div class="match-row"><span>${esc(p[0])}</span><select id="ph${i}"><option value="">Choose a translation…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`).join('')}
+const gapData=[
+["Sudden _______ ended the _______ between Chingachgook and Hawkeye.","noise","conversation"],
+["Then he heard somebody’s _______.","steps"],
+["Did your Huron show you the _______ way?","wrong"],
+["Magua saw Duncan’s face and read his _______.","thoughts"],
+["The _______ was wide, fast and dangerous.","river"],
+["Cora and her sister were _______.","frightened"]];
+function renderGaps(){document.getElementById('gapQuestions').innerHTML=gapData.map((g,i)=>`<div class="question"><label>${i+1}. ${esc(g[0])}</label>${g.slice(1).map((a,j)=>`<input id="gap${i}_${j}" placeholder="Missing word ${j+1}" autocomplete="off" style="margin:4px 0;max-width:320px">`).join('')}<div id="gapf${i}" class="feedback"></div></div>`).join('')}
+const verbs=[["Am/is/are","Was/were","Been"],["Say","Said","Said"],["Put","Put","Put"],["Hear","Heard","Heard"],["Can","Could","Could"],["Think","Thought","Thought"],["See","Saw","Seen"],["Read","Read","Read"],["Run","Ran","Run"],["Shoot","Shot","Shot"],["Leave","Left","Left"]];
+function renderVerbs(){const choices=verbs.map(v=>v.slice(1).join(' – '));document.getElementById('verbMatches').innerHTML=verbs.map((v,i)=>`<div class="match-row"><span>${esc(v[0])}</span><select id="vb${i}"><option value="">Choose forms…</option>${choices.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>`).join('');document.getElementById('verbReference').innerHTML=`<table class="verb-table"><thead><tr><th>First form</th><th>Second form</th><th>Third form</th></tr></thead><tbody>${verbs.map(v=>`<tr>${v.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+const storyParts=[
+["Last Saturday evening, Anna was walking home along a quiet road near the ","river","(река)",". It was getting dark, and there was ","nobody","(никто)"," around. Suddenly, she heard a strange ","noise","(шум)"," behind her."],
+["She turned around and saw a man standing on the ","ground","(земля)"," near a tree. He was looking at her. Anna heard his ","steps","(шаги)"," as he slowly walked towards her."],
+["“Is there something ","wrong","(не так)","?” she asked."],
+["The man didn't answer. Instead, he started a strange ","conversation","(разговор)","."],
+["“I know what you are thinking,” he said. “I can ","read thoughts","(читать мысли)",".”"],
+["Anna thought he was joking, but she was beginning ","to be frightened","(испугаться)",". She tried to walk away, but suddenly she ","ran into","(столкнуться)"," another man."],
+["The second man was holding a ","gun","(пистолет)","."],
+["“Don't move!” he shouted."],
+["Now Anna was really frightened. She looked to the ","right","(направо)"," and saw a narrow path leading towards the river. She looked to the ","left","(налево)"," but there was no way out."],
+["The man with the gun raised it and shouted, “I'll ","shoot you","(застрелить)"," if you try to escape!”"],
+["Anna knew the situation was extremely ","dangerous","(опасный)",". She waited for a moment and then suddenly ran towards the river as fast as she could."],
+["The man tried to catch her, but he slipped on the wet ground. Anna kept running. She heard him shouting behind her, but she didn't stop."],
+["A few seconds later, she heard a loud noise. Then everything became quiet."],
+["When Anna looked back, the two men had ","run away","(убежать)",". She finally reached the river. She was exhausted and still frightened, but she was safe. She looked at the water and thought, “I don't know who those men were, but I definitely don't want to run into them again!”"]
+];
+const storyAnswers=["river","nobody","noise","ground","steps","wrong","conversation","read thoughts","to be frightened","ran into","gun","right","left","shoot you","dangerous","run away"];
+function renderStory(){let n=0;document.getElementById('storyText').innerHTML=storyParts.map(part=>part.map(token=>{if(Array.isArray(token))return '';if(typeof token==='string'&&token.startsWith('('))return `<span class="muted"> ${esc(token)} </span>`;return esc(token)}).join('')).join('');}
+function buildStory(){let idx=0, out='';const addBlank=(ans,cue)=>{const id=idx++;out+=`<input id="st${id}" data-answer="${esc(ans)}" aria-label="Blank ${id+1}" placeholder="${esc(cue)}" autocomplete="off">`;};storyParts.forEach((p,pi)=>{p.forEach((x,j)=>{if(j===1 && typeof x==='string'){const cue=p[j+1];addBlank(x,cue);return} if(j>1 && p[j-1] && typeof p[j-1]==='string' && p[j-1].startsWith('('))return; if(j===0 && typeof x==='string' && x.startsWith('('))return; if(j>1 && typeof x==='string' && x.startsWith('('))return;out+=esc(x);});});document.getElementById('storyText').innerHTML=out;}
+const retell=[
+["The conversation between Uncas and Chingachgook","(end) a conversation · (to be!) there · ask them · ten · (put!) his ear · (listen) · (hear!) · (can!) see"],
+["The meeting with Duncan, Magua and the girls","(call) · (to be!) friends · look at and laugh · (can!) show"],
+["The wrong way","(look) at and (think!) · want · kill · (see!) face · (read!) thoughts"],
+["Magua ran away","(shout) · (run !) into · (take!) a gun · (shoot!) · (run!) away"],
+["The decision to go by canoe","(have!) to leave · (leave!) the horses · (walk) down the river · (to be!) under some trees · (sit) down at the back of"],
+["The river and the girls","(to be!) wide · (move) very · (to be!) frightened"]];
+function renderRetell(){document.getElementById('retellPrompts').innerHTML=retell.map((r,i)=>`<div class="question"><label>${i+1}. ${esc(r[0])}</label><p class="muted">${esc(r[1])}</p><textarea id="rt${i}" placeholder="Write your retelling for this part…"></textarea><div class="muted" id="rtcount${i}">0 words</div></div>`).join('');retell.forEach((r,i)=>document.getElementById('rt'+i).addEventListener('input',()=>{let n=wordCount(document.getElementById('rt'+i).value);document.getElementById('rtcount'+i).textContent=n+' words';}));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(s){return String(s||'').trim().toLowerCase().replace(/[.!?,;:“”"'’]/g,'').replace(/\s+/g,' ')}
+function markSection(i){checked.add(i);updateProgress()}
+function updateProgress(){document.getElementById('progressText').textContent=`${checked.size} of 6 sections checked`;document.getElementById('progressBar').style.width=(checked.size/6*100)+'%'}
+function checkPhrases(){let score=0;phrases.forEach((p,i)=>{let el=document.getElementById('ph'+i);let ok=norm(el.value)===norm(p[1]);el.style.borderColor=ok?'#18794e':el.value?'#b42318':'#c7d2e2';if(ok)score++});document.getElementById('phraseFeedback').textContent=`${score} of ${phrases.length} correct.`;document.getElementById('phraseFeedback').className='feedback '+(score===phrases.length?'good':'bad');if(score===phrases.length)markSection(1)}
+function resetPhrases(){renderPhrases();document.getElementById('phraseFeedback').textContent=''}
+function checkGaps(){let score=0,total=0;gapData.forEach((g,i)=>{g.slice(1).forEach((ans,j)=>{total++;let el=document.getElementById(`gap${i}_${j}`),ok=norm(el.value)===norm(ans);el.style.borderColor=ok?'#18794e':el.value?'#b42318':'#c7d2e2';if(ok)score++});});document.getElementById('gapFeedback').textContent=`${score} of ${total} blanks correct.`;document.getElementById('gapFeedback').className='feedback '+(score===total?'good':'bad');if(score===total)markSection(2)}
+function resetGaps(){renderGaps();document.getElementById('gapFeedback').textContent=''}
+function checkVerbs(){let score=0;verbs.forEach((v,i)=>{let el=document.getElementById('vb'+i),ok=norm(el.value)===norm(v.slice(1).join(' – '));el.style.borderColor=ok?'#18794e':el.value?'#b42318':'#c7d2e2';if(ok)score++});document.getElementById('verbFeedback').textContent=`${score} of ${verbs.length} verbs correct.`;document.getElementById('verbFeedback').className='feedback '+(score===verbs.length?'good':'bad');if(score===verbs.length)markSection(3)}
+function resetVerbs(){renderVerbs();document.getElementById('verbFeedback').textContent=''}
+function checkStory(){let fields=[...document.querySelectorAll('#storyText input')],score=0;fields.forEach(el=>{let ok=norm(el.value)===norm(el.dataset.answer);el.classList.toggle('correct',ok);el.classList.toggle('incorrect',!ok);if(ok)score++});document.getElementById('storyFeedback').textContent=`${score} of ${fields.length} blanks correct.`;document.getElementById('storyFeedback').className='feedback '+(score===fields.length?'good':'bad');if(score===fields.length)markSection(4)}
+function showStoryAnswers(){document.querySelectorAll('#storyText input').forEach(el=>{el.value=el.dataset.answer;el.classList.add('correct');el.classList.remove('incorrect')});document.getElementById('storyFeedback').textContent='Answers revealed. Read the complete story aloud.';markSection(4)}
+function resetStory(){document.querySelectorAll('#storyText input').forEach(el=>{el.value='';el.classList.remove('correct','incorrect')});document.getElementById('storyFeedback').textContent=''}
+function wordCount(s){return (s.trim().match(/\S+/g)||[]).length}
+function saveRetell(){let total=0,parts=0;retell.forEach((r,i)=>{let n=wordCount(document.getElementById('rt'+i).value);total+=n;if(n>=10)parts++});let el=document.getElementById('retellFeedback');el.textContent=`${total} words written across ${parts} of 6 parts (aim for at least 10 words per part).`;el.className='feedback '+(parts===6?'good':'bad');if(parts===6)markSection(5)}
+function toggleSamples(){document.getElementById('retellSample').classList.toggle('show')}
+function moveTab(d){setTab(Math.max(0,Math.min(5,activeTab+d)))}
+function setTab(i){activeTab=i;document.querySelectorAll('.lesson').forEach((s,j)=>s.classList.toggle('active',i===j));document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('active',i===j));document.getElementById('prevBtn').disabled=i===0;document.getElementById('nextBtn').textContent=i===5?'Back to start ↺':'Next section →';if(i===5)document.getElementById('nextBtn').onclick=()=>setTab(0);else document.getElementById('nextBtn').onclick=()=>moveTab(1);document.getElementById('prevBtn').disabled=i===0;window.scrollTo({top:0,behavior:'smooth'})}
+function resetAll(){if(!confirm('Reset all answers and progress?'))return;checked.clear();updateProgress();renderPhrases();renderGaps();renderVerbs();buildStory();document.querySelectorAll('#retellPrompts textarea').forEach(t=>t.value='');retell.forEach((r,i)=>document.getElementById('rtcount'+i).textContent='0 words');['phraseFeedback','gapFeedback','verbFeedback','storyFeedback','retellFeedback'].forEach(id=>document.getElementById(id).textContent='');document.getElementById('retellSample').classList.remove('show');setTab(0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setTab(Number(b.dataset.tab))));
+renderVocab();renderPhrases();renderGaps();renderVerbs();buildStory();renderRetell();setTab(0);
+</script>
+</body>
+</html>
