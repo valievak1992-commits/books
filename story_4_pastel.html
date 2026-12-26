@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story 4: Vocabulary and Exercises</title>
+<style>
+:root{color-scheme:light dark;--b1:#fdf4ff;--b2:#e8f6ff;--card:#fff;--ink:#2d2a3e;--mut:#6f6b85;--line:#e7e1f3;--ok:#d6f3e3;--okt:#1c6b44;--bad:#fddfe6;--badt:#a3304b;--nr:#fff0c7;--nrt:#85570a;--sh:0 8px 28px rgba(150,120,200,.14)}
+.s,nav a{--a:hsl(var(--h) 85% 95%);--b:hsl(var(--h) 75% 85%);--d:hsl(var(--h) 38% 34%)}
+@media(prefers-color-scheme:dark){:root{--b1:#1b1728;--b2:#12202b;--card:#242137;--ink:#ece9f7;--mut:#a9a4c0;--line:#3a3552;--ok:#1f3d30;--okt:#9be6bd;--bad:#442531;--badt:#f5a7b8;--nr:#463a1a;--nrt:#f2d27a;--sh:0 8px 28px rgba(0,0,0,.35)}
+.s,nav a{--a:hsl(var(--h) 25% 22%);--b:hsl(var(--h) 30% 33%);--d:hsl(var(--h) 60% 82%)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,var(--b1),var(--b2)) fixed}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.25}
+header{position:relative;overflow:hidden;text-align:center;padding:46px 20px 40px;background:linear-gradient(120deg,#e4d7ff,#ffd9ec 50%,#d3ecff);color:#2d2a3e;border-radius:0 0 42px 42px;box-shadow:var(--sh)}
+header h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.9rem)}
+header p{margin:0 auto;max-width:56ch;opacity:.85}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pills span{background:rgba(255,255,255,.65);padding:3px 14px;border-radius:99px;font-size:.88rem}
+header>*{position:relative;z-index:1}
+.fl{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fl i{position:absolute;bottom:-30px;font-style:normal;opacity:.55;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-330px) rotate(200deg);opacity:0}}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow-x:auto;padding:10px 14px;max-width:960px;margin:6px auto 0;backdrop-filter:blur(10px)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--b);padding:6px 14px;border-radius:99px;font-size:.88rem;font-weight:600;transition:transform .15s}
+nav a:hover{transform:translateY(-2px)}
+main{max-width:920px;margin:0 auto;padding:6px 14px 70px}
+.s{background:linear-gradient(180deg,var(--a),var(--card) 170px);border:1px solid var(--line);border-radius:26px;padding:22px;margin:18px 0;box-shadow:var(--sh);scroll-margin-top:62px}
+h2{display:flex;gap:12px;align-items:center;margin:0 0 6px;font-size:1.22rem}
+h2 b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:var(--b);color:var(--d);font:700 1.05rem system-ui;transform:rotate(-6deg)}
+.ins{margin:0 0 14px 50px;color:var(--mut);font-size:.94rem}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.btn{border:0;background:var(--b);color:var(--ink);padding:7px 16px;border-radius:99px;cursor:pointer;font-weight:600;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(120,100,180,.2)}
+.btn.alt{background:transparent;box-shadow:inset 0 0 0 1.5px var(--b)}
+.btn.on{background:var(--d);color:var(--card)}
+.score{margin-left:auto;font-weight:700;color:var(--d)}
+.vtools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vtools input[type=search]{flex:1 1 170px;padding:8px 16px;border:1.5px solid var(--b);border-radius:99px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px}
+.w{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:11px 46px 11px 15px;background:var(--card);border:1.5px solid var(--b);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.w:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.w.now{background:var(--b);transform:scale(1.03)}
+.w .en{font-weight:700}.w .ru{color:var(--mut)}
+.w .say{position:absolute;right:8px;top:50%;margin-top:-18px;width:36px;height:36px;border:0;border-radius:50%;background:var(--a);cursor:pointer;font-size:1rem}
+.w .say:hover{background:var(--b)}
+.hide-ru .w:not(.rev) .ru,.hide-en .w:not(.rev) .en{visibility:hidden}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin-bottom:14px}
+.col{display:flex;flex-direction:column;gap:9px}
+.pill{text-align:left;border:1.5px solid var(--b);background:var(--card);border-radius:14px;padding:9px 13px;cursor:pointer;transition:transform .12s}
+.pill:hover{transform:translateX(3px);border-color:var(--d)}
+.pill.sel{background:var(--b);border-color:var(--d)}
+.pill.ok{background:hsl(var(--ph) 75% 88%);border-color:hsl(var(--ph) 50% 68%);cursor:default;transform:none}
+@media(prefers-color-scheme:dark){.pill.ok{background:hsl(var(--ph) 35% 28%)}}
+.pill.bad{background:var(--bad);border-color:var(--badt);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:12px;list-style:none;background:var(--card);border:1.5px dashed var(--b);border-radius:18px}
+.bank li{background:var(--b);padding:3px 14px;border-radius:99px;font-weight:600}
+.bank .ck{cursor:pointer}.bank .ck:hover{background:var(--d);color:var(--card)}
+.bank .used{opacity:.35;text-decoration:line-through}
+.gaps{padding-left:24px}.gaps li{margin:10px 0;line-height:2.2}
+.story p{line-height:2.3;margin:0 0 10px}
+.gap{border:0;border-bottom:2px solid var(--d);background:var(--card);text-align:center;padding:1px 5px;margin:0 3px;border-radius:8px 8px 0 0}
+.gap:focus{background:var(--b);outline:none}
+.gap.ok{background:var(--ok);color:var(--okt);border-color:var(--okt)}
+.gap.bad{background:var(--bad);color:var(--badt);border-color:var(--badt)}
+.gap.near{background:var(--nr);color:var(--nrt);border-color:var(--nrt)}
+.gap.shown{background:var(--b);font-weight:700}
+.n{font-size:.78rem;color:var(--mut)}.h{color:var(--mut);font-size:.88rem}
+.plan{border-top:2px dotted var(--b);padding-top:14px;margin-top:16px}
+.plan h3{margin:0 0 10px;font-size:1.08rem}
+.cues{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0 0 10px}
+.cues li{background:var(--card);border:1.5px solid var(--b);border-radius:12px;padding:3px 11px}
+sup{font-weight:700;font-size:.68rem;margin-left:2px;padding:0 5px;border-radius:6px}
+sup.ir{background:var(--bad);color:var(--badt)}sup.rg{background:var(--ok);color:var(--okt)}
+.pf{display:none;color:var(--d);font-style:normal;font-weight:700}.pf::before{content:" \2192 "}
+.pf-on .pf{display:inline}
+.bl{display:inline-block;width:2.6em;border-bottom:1.5px solid var(--mut);margin:0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:12px;font-size:.92rem}
+textarea{width:100%;min-height:96px;padding:11px 14px;border:1.5px solid var(--b);border-radius:16px;background:var(--card);resize:vertical}
+@media(max-width:560px){.mx{gap:8px}.pill{padding:8px;font-size:.92rem}.s{padding:16px 13px}.ins{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="fl" id="fl"></div>
+<h1>Story 4: Vocabulary &amp; Exercises</h1>
+<p>Listen to the words, match, fill in the gaps and retell the story. Your retelling is saved in this browser as you type.</p>
+<div class="pills"><span>🔊 53 words</span><span>✏️ 5 exercises</span><span>🎧 audio</span></div></header>
+<nav aria-label="Sections">
+<a style="--h:265" href="#e0">Vocabulary</a><a style="--h:150" href="#e1">1 Match</a><a style="--h:20" href="#e2">2 Gaps</a><a style="--h:200" href="#e3">3 Story</a><a style="--h:340" href="#e4">4 Verbs</a><a style="--h:45" href="#e5">5 Retell</a>
+</nav>
+<main>
+
+<section class="s" id="e0" style="--h:265"><h2><b>♪</b>Vocabulary bank</h2>
+<p class="ins">Press 🔊 to hear a word. Use test mode to hide a column, then click a card to peek.</p>
+<div class="vtools"><input id="vq" type="search" placeholder="Search a word" aria-label="Search vocabulary">
+<button class="btn alt" data-m="">Show both</button><button class="btn alt" data-m="hide-ru">Hide Russian</button><button class="btn alt" data-m="hide-en">Hide English</button>
+<button class="btn" id="pa">▶ Play all</button><button class="btn alt" id="sl" aria-pressed="false">🐢 Slow</button></div>
+<div class="grid" id="vg"></div></section>
+
+<section class="s" id="e1" style="--h:150"><h2><b>1</b>Match the words and phrases with their translations</h2>
+<p class="ins">Click a Russian phrase and its English translation.</p><div id="m1"></div></section>
+
+<section class="s" id="e2" style="--h:20"><h2><b>2</b>Fill in the gaps with the correct words</h2>
+<ul class="bank" id="b2"></ul><ol class="gaps" id="g2"></ol></section>
+
+<section class="s" id="e3" style="--h:200"><h2><b>3</b>Complete the story with the words from the box</h2>
+<p class="ins">Use each word or phrase once. The Russian hints will help you. Click a word to place it in the next empty gap.</p>
+<ul class="bank" id="b3"></ul><div class="story" id="g3"></div></section>
+
+<section class="s" id="e4" style="--h:340"><h2><b>4</b>Match the first and the second forms of the verbs</h2>
+<p class="ins">Click a verb and its past form.</p><div id="m4"></div></section>
+
+<section class="s" id="e5" style="--h:45"><h2><b>5</b>Retell story № 4</h2>
+<p class="ins">Don’t forget to talk about:</p>
+<div class="legend"><span><sup class="ir">!</sup> irregular verb</span><span><sup class="rg">r</sup> regular verb</span><label><input type="checkbox" id="pf"> Show past forms (hint)</label></div>
+<div id="plan"></div></section>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[?!.,]/g,'').replace(/\s+/g,' ').trim();
+const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem('st4:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('st4:'+k,v)}catch(e){}}};
+for(let i=0;i<16;i++){const f=el('i','',i%3?'❄':'✦');f.style.cssText=`left:${i*6.4}%;font-size:${14+i*7%18}px;animation-duration:${7+i*3%7}s;animation-delay:-${i*2%9}s`;$('#fl').append(f)}
+
+function tools(sec,o){const t=el('div','tools');
+  if(o.check){const b=el('button','btn','Check');b.onclick=o.check;t.append(b)}
+  const s=el('button','btn alt','Show answers');s.onclick=o.show;
+  const r=el('button','btn alt','Reset');r.onclick=o.reset;
+  const sc=el('span','score','');sc.setAttribute('aria-live','polite');t.append(s,r,sc);sec.append(t);return sc}
+
+/* vocabulary + audio */
+const EN="Return;Possible;Enter;Front;Entrance;Guard;Silver;Allow;Back;Staircase;Lead;Show;Way;Beat;Sparkling;Joy;Fear;Key;Touching;Follow;Walk through;Hall;Seem;Shadow;Hunter;Horseback;Reach;Lily;Hang;Gold;Stem;Lie;Hope;Come up;Push aside;Turn;Look out;What’s the matter;To be dressed;Silk;Velvet;Warm;Boot;Coach;Receive;Fur coat;Muff;Carriage;Coachman;Crown;Nut;Farewell;Flap".split(";");
+const RU="Возвращаться;Возможно;Входить;Передняя;Вход;Охранник;Серебряный;Позволять;Задний;Лестница;Вести;Показывать;Дорога/путь;Стучать;Искрящийся;Радость;Страх/бояться;Ключ;Трогательный;Следовать;Проходить через;Корридор;Кажется;Тень;Охотник;Седло;Добраться;Лилия;Свисать;Золотой;Лепесток;Лежать;Надеяться;Подходить;Отодвинуть;Поворачивать;Выглядывать;Что произошло;Быть одетым;Шелк;Бархат/бархатный;Теплый;Сапог;Карета;Получать;Шуба;Муфта;Повозка;Кучер;Корона;Орех;До свидания;Взмахнуть".split(";");
+const tts='speechSynthesis' in window,vg=$('#vg');let slow=false,playing=false;
+const say=(t,done)=>{if(!tts)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.65:.95;if(done)u.onend=done;speechSynthesis.speak(u)};
+const cards=EN.map((en,i)=>{
+  const c=el('div','w',`<span class="en">${esc(en)}</span><span class="ru">${esc(RU[i])}</span>`);c.tabIndex=0;c.dataset.en=en;
+  if(tts){const b=el('button','say','🔊');b.type='button';b.title='Listen';b.setAttribute('aria-label','Listen: '+en);b.onclick=e=>{e.stopPropagation();stop();say(en)};c.append(b)}
+  const tg=()=>c.classList.toggle('rev');c.onclick=tg;c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg()}};
+  vg.append(c);return c});
+function stop(){playing=false;if(tts)speechSynthesis.cancel();cards.forEach(x=>x.classList.remove('now'));$('#pa').textContent='▶ Play all'}
+if(!tts){$('#pa').hidden=$('#sl').hidden=true}
+$('#pa').onclick=()=>{if(playing)return stop();playing=true;$('#pa').textContent='■ Stop';
+  const list=cards.filter(c=>c.style.display!=='none');let i=0;
+  (function next(){if(!playing||i>=list.length)return stop();const c=list[i++];cards.forEach(x=>x.classList.remove('now'));c.classList.add('now');c.scrollIntoView({block:'nearest',behavior:'smooth'});say(c.dataset.en,()=>setTimeout(next,400))})()};
+$('#sl').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);e.target.setAttribute('aria-pressed',slow)};
+$$('.vtools [data-m]').forEach(b=>b.onclick=()=>{vg.className='grid '+b.dataset.m;cards.forEach(c=>c.classList.remove('rev'))});
+$('#vq').oninput=e=>{const q=norm(e.target.value);cards.forEach((c,i)=>c.style.display=norm(EN[i]+' '+RU[i]).includes(q)?'':'none')};
+
+/* matching: groups of [left,right] pairs */
+function matchEx(root,groups){
+  const sec=root.closest('section');let tot,ok,err,S;
+  function build(){root.innerHTML='';tot=ok=err=0;S=[];
+    groups.forEach(g=>{const st={g,base:tot,done:new Set(),l:null,r:null,lb:[],rb:[]},mx=el('div','mx'),lc=el('div','col'),rc=el('div','col');tot+=g.length;
+      const mk=(t,side,i)=>{const b=el('button','pill',esc(t));b.type='button';b.onclick=()=>pick(st,side,i);return b};
+      g.forEach((p,i)=>{st.lb[i]=mk(p[0],'l',i);lc.append(st.lb[i])});
+      shuf(g.map((_,i)=>i)).forEach(i=>{st.rb[i]=mk(g[i][1],'r',i);rc.append(st.rb[i])});
+      mx.append(lc,rc);root.append(mx);S.push(st)});upd()}
+  const upd=()=>{sc.textContent=ok+' / '+tot+' matched'+(err?` · ${err} mistake${err>1?'s':''}`:'')+(ok==tot?' 🎉':'')};
+  const lock=(st,i)=>{[st.lb[i],st.rb[i]].forEach(b=>{b.className='pill ok';b.disabled=true;b.style.setProperty('--ph',(st.base+i)*47%360)});st.done.add(i);ok++};
+  function pick(st,side,i){const a=st[side+'b'];
+    if(st[side]!==null)a[st[side]].classList.remove('sel');
+    st[side]=st[side]===i?null:i;if(st[side]!==null)a[i].classList.add('sel');
+    if(st.l===null||st.r===null)return;const l=st.l,r=st.r;st.l=st.r=null;
+    if(l===r){lock(st,l);upd()}
+    else{err++;upd();[st.lb[l],st.rb[r]].forEach(b=>b.className='pill bad');setTimeout(()=>{[st.lb[l],st.rb[r]].forEach(b=>{if(!b.disabled)b.className='pill'})},450)}}
+  const sc=tools(sec,{show(){S.forEach(st=>st.g.forEach((_,i)=>{if(!st.done.has(i))lock(st,i)}));upd()},reset:build});
+  build()}
+
+matchEx($('#m1'),[[
+["Войти во дворец","Enter the palace"],["Главный вход","Front entrance"],["Носить серебряную форму","Wear a silver uniform"],["Задняя лестница","Back staircase"],["Чувствовать радость и страх","Feel joy and fear"],["Трогательная история","Touching story"],["Тени лошадей","Shadows of horses"],["Добраться до спальни","Reach the bedroom"],["Увидеть коричневую шею","See a brown neck"],["Что случилось?","What’s the matter?"],["Быть одетым в шёлк и бархат","(to be) dressed in silk and velvet"],["Попросить теплые сапоги","Ask for warm boots"],["Получить шубу","Receive a fur coat"],["Носить золотую корону","Wear a golden crown"]]]);
+matchEx($('#m4'),[[
+["To be (быть)","Was/were"],["Say (сказать)","Said"],["Lead (вести/направлять)","Led"],["Think (думать)","Thought"],["Feel (чувствовать)","Felt"],["Stand (стоять)","Stood"],["Tell (рассказывать)","Told"],["Lie (лежать)","Lay"],["Come (приходить)","Came"]],[
+["See (видеть)","Saw"],["Wake (просыпаться)","Woke"],["Begin (начинать)","Began"],["Find (находить)","Found"],["Make (делать)","Made"],["Weep (хныкать)","Wept"],["Fly (летать)","Flew"],["Can (мочь)","Could"]]]);
+
+/* gap-fill: [n:answer|alt~almost] */
+function gapEx(root,html,bank,words,clickable){
+  const sec=root.closest('section');
+  root.innerHTML=html.replace(/\[(?:(\d+):)?([^\]]+)\]/g,(m,n,a)=>{const[main,near='']=a.split('~'),len=Math.max(...main.split('|').map(x=>x.length));
+    return(n?`<span class="n">(${n})</span>`:'')+`<input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${len+3}ch" data-a="${main}" data-n="${near}" aria-label="gap ${n||''}">`}).replace(/\(([\u0400-\u04FF ]+)\)/g,'<span class="h">($1)</span>');
+  words.forEach(w=>{const li=el('li',clickable?'ck':'',w);li.dataset.w=w;if(clickable){li.tabIndex=0;li.onclick=()=>put(w);li.onkeydown=e=>{if(e.key==='Enter')put(w)}}bank.append(li)});
+  const ins=$$('input',root);let last=null;
+  const used=()=>{const v=ins.map(i=>norm(i.value)),p={};v.concat(v.slice(1).map((x,i)=>v[i]+' '+x)).forEach(x=>{if(x)p[x]=(p[x]||0)+1});
+    $$('li',bank).forEach(c=>{const k=norm(c.dataset.w),u=p[k]>0;if(u)p[k]--;c.classList.toggle('used',u)})};
+  const put=w=>{const t=(last&&!last.value)?last:ins.find(i=>!i.value);if(!t)return;t.value=w;t.className='gap';t.focus();last=null;used()};
+  ins.forEach(i=>{i.oninput=()=>{i.className='gap';sc.textContent='';used()};i.onfocus=()=>last=i});
+  const sc=tools(sec,{
+    check(){let ok=0,nr=0;ins.forEach(i=>{const v=norm(i.value);if(!v){i.className='gap';return}
+      if(i.dataset.a.split('|').map(norm).includes(v)){i.className='gap ok';ok++}
+      else if(i.dataset.n&&i.dataset.n.split('|').map(norm).includes(v)){i.className='gap near';i.title='Almost: check the word form';nr++}
+      else i.className='gap bad'});
+      sc.textContent=ok+' / '+ins.length+' correct'+(nr?` (${nr} almost: check the word form)`:'')+(ok==ins.length?' 🎉':'')},
+    show(){ins.forEach(i=>{i.value=i.dataset.a.split('|')[0];i.className='gap shown'});used();sc.textContent='Answers shown'},
+    reset(){ins.forEach(i=>{i.value='';i.className='gap'});sc.textContent='';used()}})}
+
+gapEx($('#g2'),[
+"It’s not possible for you to [enter] the [palace] from the front [entrance].",
+"My girlfriend who works in the palace knows a little back [staircase] that leads to the princess’s [bedroom].",
+"My friend told me your story. It’s very [touching].",
+"There were [shadows~shadow] of horses, [hunters~hunter], ladies and gentlemen on horseback.",
+"Then the princess looked out of her lily bed and asked [what’s the matter]?",
+"Gerda was dressed from head to foot in [silk] and [velvet].",
+"And she [received~receive] not only boots but also a [fur] [coat] and a muff.",
+"In the coach there was a big box with sweet cakes, fruit and [nuts~nut]."].map(s=>'<li>'+s+'</li>').join(''),
+$('#b2'),["Touching","enter","receive","silk","staircase","entrance","shadow","fur coat","hunter","bedroom","palace","velvet","nut","what’s the matter"],0);
+
+gapEx($('#g3'),`<h3>The Mystery of the Old Castle</h3>
+<p>One cold winter evening, Anna decided to [1:return] (вернуться) home through the old part of the town. Suddenly, she saw a strange castle. She wanted to [2:enter] (войти) and have a look inside.</p>
+<p>At the [3:entrance] (вход) there was a tall man. He looked like a castle [4:guard] (охранник). He was wearing a long black coat and stood next to a beautiful stone [5:staircase] (лестница).</p>
+<p>“Can you [6:show] (показать) me the way inside?” Anna asked.</p>
+<p>The man smiled and opened a big wooden door. Inside, everything was beautiful. There was a huge [7:hall] (зал) with a golden ceiling and [8:sparkling] (сверкающие) lights.</p>
+<p>Suddenly, Anna noticed a strange [9:shadow] (тень) on the wall. She felt great [10:fear] (страх), but at the same time she was full of [11:hope] (надежда) that everything would be all right.</p>
+<p>“Don’t be afraid!” said the man. “You are going to [12:receive] (получить) a special gift tonight.”</p>
+<p>He gave Anna a small golden [13:key] (ключ). “You must [14:reach] (дотянуться) to the top shelf and take the box.”</p>
+<p>Anna was wearing heavy winter [15:boots] (сапоги) and a beautiful [16:fur coat] (меховая шуба), so it was difficult to move quickly.</p>
+<p>“Are you all right? [17:what’s the matter] (Что случилось)?” asked the guard.</p>
+<p>“I’m just a little cold,” Anna answered.</p>
+<p>The guard gave her a cup of [18:warm] (тёплый) tea.</p>
+<p>When Anna opened the box, she couldn’t believe her eyes! Inside was a beautiful diamond necklace. She smiled with [19:joy] (радость).</p>
+<p>“Now you can [20:return] (вернуться) home,” said the guard. “And never forget this magical night!”</p>`,
+$('#b3'),["sparkling","guard","hope","boots","entrance","joy","shadow","receive","staircase","fear","warm","key","return","hall","fur coat","show","reach","enter","what's the matter?","return"],1);
+
+/* retell */
+const P=[
+["The crow returned",["it was not possible for ___ to ___ by ___","___ would not allow it","{know|!|knew} ___"]],
+["Gerda came to the palace:",["___ {lead|!|led} ___","___ {feel|!|felt} ___","___ {stand|!|stood} ___","___ {tell|!|told} the story","({to be|!|was/were}) touching","___ {walk|r|walked} through ___","___ {see|!|saw} ___","___ {reach|r|reached} ___","there were two ___","___ {come|!|came} up to ___ and {push|r|pushed} the leaf aside","___ {see|!|saw} ___","___ {wake|!|woke} and {turn|r|turned} ___","___ {to be|!|was/were} not ___"]],
+["The conversation with prince and princess:",["___ {look|r|looked} out of her ___ and {ask|r|asked} ___","___ {begin|!|began} to cry and {tell|!|told} ___","the following day ___ {to be|!|was/were} dressed in ___"]],
+["Gerda left the palace:",["___ {ask|r|asked} her to stay ___","___ {ask|r|asked} for ___","___ {receive|r|received} ___","Farewell – {cry|r|cried} ___","___ {weep|!|wept}","___ {fly|!|flew} ___ and {flap|r|flapped} ___."]]];
+const cue=s=>esc(s).replace(/\{([^|}]+)\|(r|!)\|([^}]+)\}/g,(m,w,t,p)=>`${w}<sup class="${t=='r'?'rg':'ir'}">${t}</sup><i class="pf">${p}</i>`).replace(/_{2,}/g,'<span class="bl"></span>');
+P.forEach(([t,c],i)=>$('#plan').append(el('div','plan',`<h3>${i+1}) ${esc(t)}</h3><ul class="cues">${c.map(x=>'<li>'+cue(x)+'</li>').join('')}</ul><textarea data-k="r${i}" style="min-height:${i==1?150:100}px" placeholder="Write your retelling here…" aria-label="Your retelling: ${esc(t)}"></textarea>`)));
+$('#pf').onchange=e=>$('#plan').classList.toggle('pf-on',e.target.checked);
+$$('textarea[data-k]').forEach(t=>{const v=store.get(t.dataset.k);if(v)t.value=v;t.oninput=()=>store.set(t.dataset.k,t.value)});
+</script>
+</body>
+</html>
