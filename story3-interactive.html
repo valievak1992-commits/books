@@ -1,0 +1,365 @@
+Вы правы: в первом задании должен быть **список слов с переводом**, а не упражнение на выбор. Остальные задания тоже нужно сохранить именно в том виде, как они даны в документе. Ниже — исправленный вариант: в задании 6 оставлены поля для собственных ответов, а в задании 7 сохранены подсказки для пересказа.
+
+Скопируйте код в текстовый файл и сохраните его с именем **`story3-interactive.html`**.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story 3 — Interactive Practice</title>
+<style>
+  :root {
+    --ink: #20283a; --muted: #647087; --bg: #f2f5fa;
+    --paper: #fff; --line: #dce3ef; --blue: #365bd6;
+    --green: #18794e; --red: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  }
+  header { padding: 30px 18px; background: #304fbd; color: white; }
+  header > div, main { max-width: 1000px; margin: auto; }
+  h1 { margin: 0 0 5px; }
+  header p { margin: 0; }
+  main { padding: 20px 14px 45px; }
+  section {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; margin: 16px 0;
+  }
+  h2 { margin: 0 0 8px; font-size: 1.3rem; }
+  h3 { margin: 18px 0 6px; }
+  .intro, .small { color: var(--muted); }
+  .intro { margin: 0 0 14px; }
+  .row {
+    display: grid; grid-template-columns: minmax(180px, 1fr) minmax(200px, 1fr);
+    gap: 12px; align-items: center; padding: 8px 0;
+    border-bottom: 1px solid #edf0f5;
+  }
+  select, input[type="text"], textarea {
+    width: 100%; padding: 9px 10px; border: 1px solid #bdc8da;
+    border-radius: 8px; background: white; color: var(--ink); font: inherit;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: 3px solid #365bd633; border-color: var(--blue);
+  }
+  .sentence { margin: 12px 0; }
+  .sentence select { display: inline-block; width: auto; min-width: 135px; max-width: 100%; }
+  button {
+    border: 0; border-radius: 8px; padding: 9px 14px;
+    background: var(--blue); color: white; font: inherit;
+    font-weight: 650; cursor: pointer;
+  }
+  button.secondary { background: #e9edf5; color: var(--ink); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .result { min-height: 1.5em; font-weight: 700; }
+  .good { color: var(--green); } .bad { color: var(--red); }
+  .vocab-table { width: 100%; border-collapse: collapse; }
+  .vocab-table th, .vocab-table td {
+    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  .vocab-table th { background: #f5f7fb; }
+  .retell { padding: 13px; background: #f7f8fb; border: 1px solid var(--line);
+    border-radius: 10px; margin: 12px 0; }
+  textarea { min-height: 100px; resize: vertical; }
+  @media(max-width: 620px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    section { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Story 3 — English Practice</h1>
+    <p>Vocabulary and exercises</p>
+  </div>
+</header>
+
+<main>
+  <!-- Vocabulary list: reference only, no quiz -->
+  <section>
+    <h2>Vocabulary</h2>
+    <p class="intro">Список слов и переводов из задания.</p>
+    <table class="vocab-table">
+      <thead><tr><th>English</th><th>Русский</th></tr></thead>
+      <tbody id="vocabulary"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>1. Match the phrases with their translations</h2>
+    <p class="intro">Выберите перевод каждой фразы.</p>
+    <div id="match1"></div>
+    <h3>More phrases</h3>
+    <div id="match2"></div>
+    <div class="buttons">
+      <button onclick="check('match')">Check answers</button>
+      <button class="secondary" onclick="reset('match')">Reset</button>
+    </div>
+    <p id="matchResult" class="result"></p>
+  </section>
+
+  <section>
+    <h2>2. Make the correct collocations</h2>
+    <p class="intro">Подберите продолжение к каждому слову или выражению.</p>
+    <div id="collocations"></div>
+    <div class="buttons">
+      <button onclick="check('coll')">Check answers</button>
+      <button class="secondary" onclick="reset('coll')">Reset</button>
+    </div>
+    <p id="collResult" class="result"></p>
+  </section>
+
+  <section>
+    <h2>3. Fill in the gaps with the correct words</h2>
+    <p class="intro">
+      Выберите слова из списка. В нужных местах используйте форму слова,
+      которая подходит по смыслу и грамматике.
+    </p>
+    <p class="small"><strong>Word bank:</strong> Tear, difficult, hat, arm-chair, world, tired, clever, decide, notice, bare feet, adventure, stone, enter, ran out (×2), husband, flower beds, examine, wept, get married, permission.</p>
+    <div id="gaps"></div>
+    <div class="buttons">
+      <button onclick="check('gap')">Check answers</button>
+      <button class="secondary" onclick="reset('gap')">Reset</button>
+    </div>
+    <p id="gapResult" class="result"></p>
+  </section>
+
+  <section>
+    <h2>4. A Secret in the Palace</h2>
+    <p class="intro">Заполните пропуски, выбирая английские слова по русским подсказкам.</p>
+    <div id="story"></div>
+    <div class="buttons">
+      <button onclick="check('story')">Check answers</button>
+      <button class="secondary" onclick="reset('story')">Reset</button>
+    </div>
+    <p id="storyResult" class="result"></p>
+  </section>
+
+  <section>
+    <h2>5. Match the first and the second forms of the verbs</h2>
+    <p class="intro">Выберите вторую форму каждого глагола.</p>
+    <div id="verbs"></div>
+    <div class="buttons">
+      <button onclick="check('verb')">Check answers</button>
+      <button class="secondary" onclick="reset('verb')">Reset</button>
+    </div>
+    <p id="verbResult" class="result"></p>
+  </section>
+
+  <section>
+    <h2>6. Answer the questions</h2>
+    <p class="intro">Ответьте на вопросы письменно.</p>
+    <ol id="questions"></ol>
+  </section>
+
+  <section>
+    <h2>7. Retell the story</h2>
+    <p class="intro">Используйте подсказки для пересказа. Обозначения (!) и (r) сохранены из задания.</p>
+
+    <div class="retell">
+      <h3>1) How did Gerda remember about Kay?</h3>
+      <p>Sit (!) in ____ / wear (!) a _____ / look (r) at ____ and notice (r) the _______ and think (!) about ______ / examine (r) all ______ / not find (!) any roses / sit (!) down and weep (!) / fall (!) on the place where the rose tree was before / ask (r) about ___ / no, not be (!) ___</p>
+      <textarea placeholder="Write or prepare your retelling for this part…"></textarea>
+    </div>
+
+    <div class="retell">
+      <h3>2) What did she do after she remembered everything?</h3>
+      <p>Open (r) the door / run (!) out into the ____ / run (!) until get tired / sit (!) down on a _____ / there was a late ____</p>
+      <textarea placeholder="Write or prepare your retelling for this part…"></textarea>
+    </div>
+
+    <div class="retell">
+      <h3>3) The conversation with the crow</h3>
+      <p>See (!) a ____ / tell (!) the story of _____ / ask (r) about ___ / see (!) him near the princess’s castle / decide (r) to ______ / want (r) to find a ______ / like (r) only ________ / ask (r) to take her to the castle / it’s difficult to _____ / fly (!) away</p>
+      <textarea placeholder="Write or prepare your retelling for this part…"></textarea>
+    </div>
+  </section>
+</main>
+
+<script>
+const vocab = [
+  ["Arm-chair","Кресло"],["Painted","Нарисованный"],["Notice","Замечать"],
+  ["Run out","Убежать"],["Examine","Изучать"],["Flower bed","Клумба"],
+  ["Weep","Хныкать"],["Tear","Слеза"],["Place","Место"],["Before","До"],
+  ["Dead","Мёртвый"],["Lie","Лежать"],["Other","Другой"],["Bare","Голый"],
+  ["Wide","Широкий"],["Follow","Следовать"],["Until","До (каких-то пор)"],
+  ["Get tired","Устать"],["Stone","Камень"],["Look round","Оглядеться"],
+  ["Autumn","Осень"],["Shine","Светить"],["Waste","Тратить впустую (время)"],
+  ["Already","Уже"],["Rest","Отдыхать"],["Crow","Ворон"],
+  ["Adventure","Приключение"],["Nod","Кивать"],["Perhaps","Возможно"],
+  ["Forget","Забывать"],["Wonderfully","Удивительно"],["Clever","Умный"],
+  ["A short time ago","Недавно"],["Decide","Решить"],
+  ["Get married","Жениться / выйти замуж"],["Handsome","Красивый (о мужчине)"],
+  ["Sparkling","Искрящийся"],["Clap","Хлопать (в ладоши)"],
+  ["Permission","Разрешение"],["Enter","Входить"],["Palace","Дворец"],
+  ["Wait","Ждать"],["Fly away","Улетать"]
+];
+
+const phrases1 = [
+  ["Tears fall","Слёзы падают"],["Examine flower beds","Изучить клумбы"],
+  ["Come out","Выходить"],["Sit in the arm chair","Сидеть в кресле"],
+  ["Look around","Оглядеться"],["Hat with painted roses","Шляпа с нарисованными розами"],
+  ["Get tired","Устать"],["Run out in the garden","Выбежать в сад"],
+  ["Sit down and wipe","Сесть и захныкать"],["Dead boy","Мёртвый мальчик"],
+  ["Sit on a big stone","Сесть на большой камень"],["Wide world","Широкий мир"],
+  ["Bare feet","Голые ноги"]
+];
+const phrases2 = [
+  ["Fly away","Улететь"],["Tell about the adventures","Рассказать о приключениях"],
+  ["Sparkling eyes","Сверкающие глаза"],["Clap the hands","Похлопать в ладоши"],
+  ["Stand up","Встать"],["Find a husband","Найти мужа"],
+  ["Get a permission","Получить разрешение"],
+  ["Handsome young man","Красивый молодой мужчина"],
+  ["Clever princess","Умная принцесса"],["Enter the palace","Войти во дворец"]
+];
+
+const collocations = [
+  ["Arm","Chair"],["Painted","Roses"],["Flower","Bed"],["Come","Out"],
+  ["Bare","Feet"],["Wide","World"],["Get","Tired"],["Look","Round"],
+  ["Stand","Up"],["Story of","Adventures"],["Clever","Princess"],
+  ["Clap","Hands"],["Get","A permission"],["Enter","The palace"]
+];
+
+const gapItems = [
+  ["1) One day the old woman sat in her ___ at the house door.","arm-chair"],
+  ["2) Gerda looked at her ___ and for the first time ___ the painted roses.","hat|noticed"],
+  ["3) Gerda ___ into the garden and ___ all the ___.","ran out|examined|flower beds"],
+  ["4) She sat down on the ground and ___ and her ___ fell on the place where one of the rose trees was before.","wept|tears"],
+  ["5) She opened the door and ___ with ___ into the wide ___.","ran out|bare feet|world"],
+  ["6) She ran and ran until she got ___ and sat down on a big ___.","tired|stone"],
+  ["7) Gerda told the crow the whole story of her ___.","adventure"],
+  ["8) There lives a princess who is wonderfully ___.","clever"],
+  ["9) A short time ago she ___ to ___ but she wanted to find a ___ who was very clever too.","decided|get married|husband"],
+  ["10) It will be very ___ for a little girl to get ___ to ___ the palace.","difficult|permission|enter"]
+];
+
+const gapChoices = [
+  "arm-chair","hat","noticed","ran out","examined","flower beds","wept","tears",
+  "bare feet","world","tired","stone","adventure","clever","decided",
+  "get married","husband","difficult","permission","enter"
+];
+
+const storyItems = [
+  ["handsome","красивый"],["palace","дворец"],["autumn","осень"],
+  ["arm-chair","кресло"],["crow","ворона"],["examine","осмотреть"],
+  ["flower bed","клумба"],["stone","камень"],["follow","следовать"],
+  ["until","пока не"],["enter","войти"],["weep","плакать"],
+  ["a short time ago","недавно"],["clever","умный"],["examine","исследовать"],
+  ["sparkling","сверкающие"],["rest","отдохнуть"]
+];
+
+const verbs = [
+  ["Sit","Sat"],["Think","Thought"],["Run","Ran"],["Find","Found"],
+  ["Weep","Wept"],["Fall","Fell"],["Come","Came"],["Say","Said"],
+  ["Get","Got"],["See","Saw"],["Know","Knew"],["Shine","Shone"],
+  ["Stand","Stood"]
+];
+
+const questions = [
+  "How did Gerda think about the roses in her garden?",
+  "When did the rose-tree come out?",
+  "What did Gerda ask the rose-tree about?",
+  "What did the rose-tree answer Gerda?",
+  "What was the season when Gerda left the witch’s house?",
+  "Who did Gerda meet?",
+  "What did she ask the crow?",
+  "What did the crow answer Gerda?",
+  "Why did the princess choose Kay?",
+  "Is it easy to enter the palace?"
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function makeSelect(id, answer, options) {
+  return `<select id="${id}" data-answer="${esc(answer.toLowerCase())}">
+    <option value="">Choose…</option>
+    ${[...new Set(options)].map(o =>
+      `<option value="${esc(o.toLowerCase())}">${esc(o)}</option>`
+    ).join("")}
+  </select>`;
+}
+function renderRows(target, prefix, items, choices) {
+  document.getElementById(target).innerHTML = items.map(([a,b],i) =>
+    `<div class="row"><div>${esc(a)}</div><div>${makeSelect(prefix+i,b,choices)}</div></div>`
+  ).join("");
+}
+
+document.getElementById("vocabulary").innerHTML = vocab.map(([en,ru]) =>
+  `<tr><td>${esc(en)}</td><td>${esc(ru)}</td></tr>`
+).join("");
+
+const allTranslations = [...phrases1,...phrases2].map(x => x[1]);
+renderRows("match1","m1",phrases1,allTranslations);
+renderRows("match2","m2",phrases2,allTranslations);
+renderRows("collocations","c",collocations,[...new Set(collocations.map(x=>x[1]))]);
+
+let gapIndex = 0;
+document.getElementById("gaps").innerHTML = gapItems.map(([text,answers]) => {
+  let result = text;
+  for (const answer of answers.split("|")) {
+    result = result.replace("___", makeSelect("g"+gapIndex++, answer, gapChoices));
+  }
+  return `<p class="sentence">${result}</p>`;
+}).join("");
+
+let storyIndex = 0;
+document.getElementById("story").innerHTML = `
+  <p class="sentence">Once upon a time, there was a (1) ${makeSelect("s"+storyIndex++, "handsome", storyItems.map(x=>x[0]))} (красивый) prince who lived in an old (2) ${makeSelect("s"+storyIndex++, "palace", storyItems.map(x=>x[0]))} (дворец).</p>
+  <p class="sentence">One day in (3) ${makeSelect("s"+storyIndex++, "autumn", storyItems.map(x=>x[0]))} (осень), he sat in his (4) ${makeSelect("s"+storyIndex++, "arm-chair", storyItems.map(x=>x[0]))} (кресло) and saw a black (5) ${makeSelect("s"+storyIndex++, "crow", storyItems.map(x=>x[0]))} (ворона) near the garden.</p>
+  <p class="sentence">He decided to (6) ${makeSelect("s"+storyIndex++, "examine", storyItems.map(x=>x[0]))} (осмотреть) the garden. Near a (7) ${makeSelect("s"+storyIndex++, "flower bed", storyItems.map(x=>x[0]))} (клумба), he found a small golden key lying on a (8) ${makeSelect("s"+storyIndex++, "stone", storyItems.map(x=>x[0]))} (камень).</p>
+  <p class="sentence">He picked it up and decided to (9) ${makeSelect("s"+storyIndex++, "follow", storyItems.map(x=>x[0]))} (следовать) a narrow path. He walked (10) ${makeSelect("s"+storyIndex++, "until", storyItems.map(x=>x[0]))} (пока не) he reached an old house.</p>
+  <p class="sentence">He knocked on the door, but nobody answered. He decided to (11) ${makeSelect("s"+storyIndex++, "enter", storyItems.map(x=>x[0]))} (войти). Inside, he saw an old woman who began to (12) ${makeSelect("s"+storyIndex++, "weep", storyItems.map(x=>x[0]))} (плакать).</p>
+  <p class="sentence">“Please help me! My husband disappeared (13) ${makeSelect("s"+storyIndex++, "a short time ago", storyItems.map(x=>x[0]))} (недавно),” she said.</p>
+  <p class="sentence">The prince was very (14) ${makeSelect("s"+storyIndex++, "clever", storyItems.map(x=>x[0]))} (умный). He began to (15) ${makeSelect("s"+storyIndex++, "examine", storyItems.map(x=>x[0]))} (исследовать) the room and found a letter with a small tear in it.</p>
+  <p class="sentence">Suddenly, a secret door opened! Behind it were beautiful (16) ${makeSelect("s"+storyIndex++, "sparkling", storyItems.map(x=>x[0]))} (сверкающие) jewels. The woman smiled and gave the prince permission to take one jewel. He thanked her, returned to the palace and decided to (17) ${makeSelect("s"+storyIndex++, "rest", storyItems.map(x=>x[0]))} (отдохнуть).</p>
+`;
+
+renderRows("verbs","v",verbs,verbs.map(x=>x[1]));
+
+document.getElementById("questions").innerHTML = questions.map(q =>
+  `<li style="margin:12px 0">${esc(q)}<br><input type="text" placeholder="Write your answer…"></li>`
+).join("");
+
+const groups = {
+  match: ["m1","m2"], coll: ["c"], gap: ["g"], story: ["s"], verb: ["v"]
+};
+function check(group) {
+  const prefixes = groups[group];
+  const selects = [...document.querySelectorAll("select")]
+    .filter(el => prefixes.some(p => el.id.startsWith(p)));
+  let score = 0;
+  selects.forEach(el => {
+    const correct = el.value.toLowerCase() === el.dataset.answer;
+    if (correct) score++;
+    el.style.borderColor = correct ? "#18794e" : (el.value ? "#b42318" : "#bdc8da");
+    el.style.backgroundColor = correct ? "#e8f7ef" : (el.value ? "#fff0ee" : "#fff");
+  });
+  const out = document.getElementById(group + "Result");
+  out.className = "result " + (score === selects.length ? "good" : "bad");
+  out.textContent = `Score: ${score} / ${selects.length}`;
+}
+function reset(group) {
+  const prefixes = groups[group];
+  document.querySelectorAll("select").forEach(el => {
+    if (prefixes.some(p => el.id.startsWith(p))) {
+      el.value = "";
+      el.style.borderColor = "";
+      el.style.backgroundColor = "";
+    }
+  });
+  const out = document.getElementById(group + "Result");
+  out.textContent = "";
+}
+</script>
+</body>
+</html>
+```
+
+**Примечание:** в исходнике фраза задания 1 дана как **“Sit down and wipe”**, а перевод — «Сесть и захныкать». Я оставил формулировку из английского списка без исправления.
