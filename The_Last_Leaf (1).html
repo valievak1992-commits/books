@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Leaf: vocabulary and exercises</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3d3a55;--sage:#d5ead8;--rose:#fadde1;--sky:#dbeafa;--butter:#fff1c4;--lilac:#e8e0f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fbf9fd;color:var(--ink);font:17px/1.65 Nunito,Segoe UI,sans-serif}
+header{background:var(--sage);text-align:center;padding:48px 16px 56px;border-radius:0 0 50% 50%/0 0 40px 40px}
+h1{font:italic 600 clamp(2.4rem,8vw,4.2rem)/1.1 Lora,Georgia,serif;margin:0}
+h2,h3{font-family:Lora,Georgia,serif}h2{font-size:2rem;margin:48px 0 8px}h3{margin:0 0 12px}
+nav{position:sticky;top:0;background:#fbf9fdee;padding:10px;text-align:center;z-index:2}
+nav a{display:inline-block;margin:3px;padding:4px 16px;border-radius:20px;background:var(--lilac);color:inherit;text-decoration:none}
+main{max-width:860px;margin:auto;padding:0 14px 60px}
+section.task{background:#fff;border:2px solid var(--lilac);border-radius:18px;padding:20px;margin:18px 0}
+button{font:inherit;color:inherit;border:0;border-radius:12px;padding:6px 14px;background:var(--sky);cursor:pointer}
+button:hover{filter:brightness(.96)}:focus-visible{outline:3px solid #7d6bb5}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.vocab button{text-align:left;background:#fff;border:2px solid var(--sky)}.vocab button.playing{background:var(--butter)}
+.vocab b{display:block}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}.col{display:flex;flex-direction:column;gap:8px}
+.col button{text-align:left;background:var(--sky)}.col+.col button{background:var(--rose)}
+.col button.sel{outline:3px solid #7d6bb5}.col button.done{background:var(--sage)}
+.col button.no,input.no{background:#ffc9c9}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--butter);padding:12px;border-radius:14px}.bank button{background:#fff}
+input{font:inherit;color:inherit;width:10.5em;max-width:100%;border:0;border-bottom:2px dashed #7d6bb5;background:var(--lilac);border-radius:6px;padding:0 6px;text-align:center}
+input.ok{background:var(--sage)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--sky);border-radius:12px;padding:8px}
+label{display:block}li{margin-bottom:10px}
+@media(max-width:560px){body{font-size:15px}.match{gap:6px}.col button{padding:6px 8px}}
+</style></head><body>
+<header><h1>The Last Leaf</h1><p>Words, exercises and retelling</p></header>
+<nav><a href="#vocabulary">Vocabulary</a><a href="#part1">Part 1</a><a href="#part2">Part 2</a></nav>
+<main>
+<h2 id="vocabulary">Vocabulary list</h2>
+<p>Click a word to hear it. <label style="display:inline"><input type="checkbox" id="slow" style="width:auto"> Slow</label></p>
+<div class="vocab" id="words"></div>
+<h2 id="part1">Part 1</h2><div id="p1"></div>
+<h2 id="part2">Part 2</h2><div id="p2"></div>
+</main>
+<script>
+const D={"vocab": [["Colony", "Колония"], ["Artist", "Художник"], ["Brick", "Кирпичный"], ["Building", "Здание"], ["Taste", "Вкус"], ["Common", "Схожий/одинаковый"], ["Decide", "Решить"], ["Rent", "Снимать"], ["Stranger", "Незнакомец"], ["Touch", "Дотронуться"], ["Here and there", "Тут и там"], ["Icy", "Ледяной"], ["Dangerous", "Опасный"], ["Hardly", "Едва ли/еле-еле"], ["Iron", "Железный"], ["Look through", "Смотреть сквозь/через что-то"], ["Narrow", "Узкий"], ["Blank", "Пустой/незастроенный"], ["Side", "Сторона"], ["Invite", "Пригласить"], ["Thermometer", "Термометр"], ["Make up smb’s mind", "Решить что-то"], ["Get well", "Поправиться"], ["Have smth in mind", "Иметь какое-то мнение"], ["( to be) worth smth", "Быть стоящим чего-то"], ["For instance", "Например"], ["Science", "Наука"], ["Patient", "Пациент"], ["Count", "Считать"], ["Carriage", "Повозка"], ["Funeral", "Похороны"], ["Procession", "Процессия"], ["Subtract", "Вычесть"], ["Curative", "Лечебный"], ["Power", "Сила"], ["Medicine", "Лекарство"], ["Go into", "Войти"], ["Enter", "Войти"], ["Whistle", "Насвистывать"], ["Jolly", "Веселый"], ["Tune", "Мелодия"], ["( to be) asleep", "Быть спящим"], ["Drawing", "Рисунок"], ["Illustrate", "Иллюстрировать"], ["Magazine", "Журнал"], ["Pave smb’s way", "Прокладывать путь"], ["Author", "Автор"], ["Sketch", "Набросок/делать набросок"], ["Pair", "Пара"], ["Trousers", "Брюки"], ["Low", "Низкий"], ["Sound", "Звук"], ["Look out", "Выглянуть"], ["Yard", "Двор"], ["Ivy vine", "Вьющийся виноград"], ["Breath", "Дыхание"], ["Until", "До тех пор/пока"], ["Branch", "Ветка"], ["Bare", "Голый"], ["Whisper", "Шепот/шептать"], ["Leaf", "Листок( на дереве)"], ["Nonsense", "Чушь/бессмыслица"], ["Have smth to do", "Иметь отношение к чему-то"], ["Pork", "Свинина"], ["Greedy", "Жадный"], ["( to be) tired", "Быть уставшим"], ["Miner", "Шахтёр"], ["Beard", "Борода"], ["Masterpiece", "Шедевр"], ["Earn", "Зарабатывать"], ["Serve", "Служить кем-то"], ["Protect", "Защищать"], ["Canvas", "Холст"], ["Den", "Пещера/берлога"], ["Corner", "Угол"], ["Easel", "Мольберт"], ["Receive", "Получить"], ["Fear", "Страх"], ["Indeed", "Действительно"], ["Float", "Уплывать"], ["Get angry", "Разозлиться"], ["Silly", "Глупый"], ["Weak", "Слабый"], ["Fever", "Лихорадка"], ["Fancy", "Причуда/каприз"], ["Sick", "Больной"], ["Upstairs", "Наверху"], ["Shade", "Штора"], ["Pull down", "Потянуть вниз"], ["Fearfully", "Со страхом"], ["Take a seat", "Сесть"], ["Awake", "Проснуться"], ["Wide- open", "Широко открытый"], ["Pull up", "Потянуть вверх"], ["Order", "Приказать"], ["Obey", "Послушаться"], ["Beating", "Бьющий"], ["Edge", "Край"], ["Decay", "Гниль"], ["Hang", "Висеть"], ["Bravely", "Смело"], ["Die", "Умирать"], ["Through", "Сквозь/через"], ["Twilight", "Сумерки"], ["Lonely", "Одинокий"], ["North", "Северный"], ["Raise", "Подниматься"], ["Prepare", "Готовить"], ["Show", "Показывать"], ["Naughty", "Капризный"], ["(to be) wrong", "Быть неправым"], ["Hand-mirror", "Маленькое зеркало"], ["Equal", "Равный"], ["Thin", "Худой"], ["Nursing", "Уход"], ["Case", "Случай"], ["Hope", "Надежда"], ["( to be) out of smth", "Быть вне чего-либо"], ["Care", "Забота/уход"], ["Helpless", "Беспомощный"], ["Imagine", "Представить"], ["Lantern", "Фонарь"], ["Lighted", "Зажжённый"], ["Ladder", "Лестница"], ["Scatter", "Разбрасывать"], ["Bush", "Куст"], ["Painting board", "Мольберт"]], "m1": {"l": ["Кирпичное здание", "Схожие вкусы", "Решить снять студию", "Тут и там", "Ледяные пальцы", "Смотреть сквозь узкое окно", "Похоронная процессия", "Лечебная сила лекарств", "Войти в комнату", "Иллюстрировать историю в журнале", "Протаптывать дорогу", "Услышать низкий звук", "Отсчитывать назад", "Выглянуть из окна", "Вьющийся виноград", "Голые ветви", "Поправиться/выздороветь", "Свиные котлеты", "Быть уставшим"], "r": ["Curative power of medicines", "Hear a low sound", "Brick building", "Pave smb’s way", "Look out of the window", "Decide to rent a studio", "Common tastes", "Bare branches", "Icy fingers", "Get well", "(to be) tired", "Count backward", "Enter the room", "Funeral procession", "Look through the narrow window", "Pork chops", "Illustrate a magazine story", "Here and there", "Ivy vine"], "k": ["Brick building", "Common tastes", "Decide to rent a studio", "Here and there", "Icy fingers", "Look through the narrow window", "Funeral procession", "Curative power of medicines", "Enter the room", "Illustrate a magazine story", "Pave smb’s way", "Hear a low sound", "Count backward", "Look out of the window", "Ivy vine", "Bare branches", "Get well", "Pork chops", "(to be) tired"]}, "c1": {"l": ["Low", "Rent", "Bare", "Get", "Enter", "Illustrate", "Here"], "r": ["A studio", "Well", "And there", "Sound", "A story", "A room", "Branches"], "k": ["Sound", "A studio", "Branches", "Well", "A room", "A story", "And there"]}, "g1": {"lines": ["1)Two young artists had their studio at the top of a three-storey ____ ______.", "2)They found that their ______ in art and food were so _____ that they ______ to ____ a small studio together.", "3) She lay hardly moving on her iron bed _____ through a ______ window at the blank side of the brick building.", "4) Young little lady  has _____ up her mind that she’s not going to _____ _____.", "5)But when my _______ begins to ______ the carriages in her ______procession I will subtract 50% from the ________ power of ______.", "6) She arranged her board and began a drawing to ______ a magazine story.", "7) Sue looked _____of the window.", "8)An old _____ ____ climbed up the brick wall."], "a": [["brick"], ["building"], ["tastes", "taste"], ["common"], ["decided", "decide"], ["rent"], ["looking", "look"], ["narrow"], ["made", "make"], ["get"], ["well"], ["patient"], ["count"], ["funeral"], ["curative"], ["medicine", "medicines"], ["illustrate"], ["out"], ["ivy"], ["vine"]], "bank": ["Ivy vine", "taste", "look", "common", "brick", "illustrate", "building", "rent", "make", "get well", "patient", "funeral", "narrow", "count", "decide", "out", "medicine", "curative"]}, "g2": {"lines": ["Last year, I moved into an old (1) __________ (здание) in the centre of town. I decided to (2) __________ (снимать жильё) a small flat on the third floor. The street was quite (3) __________ (узкая), but the location was excellent.", "My neighbour was a young (4) __________ (художник) called Daniel. At first, he seemed like a complete (5) __________ (незнакомец), but we soon discovered that we had a lot (6) __________ (иметь много общего). We both loved art, music and science.", "One evening, Daniel (7) __________ (пригласить) me to his studio. He was working on a painting of a tree, and every (8) __________ (лист) looked incredibly realistic. He asked me to (9) __________ (пробовать на вкус) some homemade cake. It was delicious!", "While we were talking, we heard someone (10) __________ (свистеть) outside. Daniel looked out of the window and shouted, \" (11) __________! Watch out! There's a man climbing over the fence!\"", "The man was carrying a large bag. He looked rather (12) __________ (жадный) and was trying to (13) __________ (войти) through the back door of the neighbouring house.", "We didn't know what to do, so we had to (14) __________ (решить) whether to call the police. Fortunately, the situation wasn't as (15) __________ (опасная) as we had first thought.", "The next morning, Daniel told me that the man was actually a delivery worker. His job (16) __________ (иметь отношение к) the renovation of the house.", "A few days later, Daniel became ill. He was extremely (17) __________ (уставший), and his doctor prescribed some (18) __________ (лекарство). The doctor said he needed to rest and (19) __________ (выздороветь).", "Daniel wasn't allowed to use his computer because it required too much (20) __________ (энергии). He spent most of the day reading books about (21) __________ (наука).", "One day, I visited him, but he (22) __________ (спать) when I arrived. I didn't want to wake him up, so I decided to leave a note.", "Before leaving, I noticed a beautiful painting on his desk. I asked myself whether it would (23) __________ (стоить того) to buy it. I also remembered that Daniel always said that you should never (24) __________ (считать) your success only by the money you earn.", "He wasn't a (25) __________ (жадный) person at all — he simply wanted to create something meaningful!"], "a": [["building"], ["rent"], ["narrow"], ["artist"], ["stranger"], ["in common"], ["invited"], ["leaf"], ["taste"], ["whistling", "whistle"], ["stranger"], ["greedy"], ["enter"], ["decide"], ["dangerous"], ["had something to do with", "has something to do with", "had to do with"], ["tired"], ["medicine"], ["get well"], ["power"], ["science"], ["was asleep"], ["be worth"], ["count"], ["greedy"]], "bank": ["stranger", "medicine", "narrow", "greedy", "artist", "count", "get well", "dangerous", "leaf", "rent", "power", "common", "invite", "tired", "science", "enter", "whistle", "decide", "taste", "be worth", "building", "have something in common", "be asleep", "have something to do with"]}, "m2": {"l": ["Написать шедевр", "Холст на мольберте", "Разозлиться", "Больной и слабый", "Пойти наверх", "Присесть", "Широко открытые глаза", "Висеть смело на ветви", "Одинокий лист", "Поднять занавеску", "Готовить куриный суп", "Тонкая рука", "Найти фонарь и лестницу"], "r": ["Ill and weak", "Prepare a chicken soup", "Find a lantern and a ladder", "Paint a masterpiece", "Get angry", "Go upstairs", "Canvas on an easel", "Take a seat", "Hang bravely on a branch", "Lonely leaf", "Thin hand", "Raise a shade", "Wide-open eyes"], "k": ["Paint a masterpiece", "Canvas on an easel", "Get angry", "Ill and weak", "Go upstairs", "Take a seat", "Wide-open eyes", "Hang bravely on a branch", "Lonely leaf", "Raise a shade", "Prepare a chicken soup", "Thin hand", "Find a lantern and a ladder"]}, "c2": {"l": ["Paint", "Get", "Take", "Thin", "Wide-"], "r": ["Open eyes", "A masterpiece", "Angry", "Hand", "A seat"], "k": ["A masterpiece", "Angry", "A seat", "Hand", "Open eyes"]}, "g3": {"lines": ["1)Forty years he had been planning to ____ a ________, but he had never yet begun it.", "2) In one corner was a blank ______ on an easel.", "3) She is very _____ and ________ said Sue and the ________has left her mind full of strange fancies.", "4) Still dark green at its centre but with the yellow edges of ______, it hung ______from a ______ some twenty feet above the ground.", "5)Even through the ________they could see the _______leaf clinging to the wall.", "6) Something has made that last leaf stay there to show me how ______I was.", "7)Then they found a _____, still lighted, and a ______."], "a": [["paint"], ["masterpiece"], ["canvas"], ["ill"], ["weak"], ["fever"], ["decay"], ["bravely"], ["branch"], ["twilight"], ["lonely"], ["naughty"], ["lantern"], ["ladder"]], "bank": ["ill", "twilight", "naughty", "paint", "weak", "ladder", "canvas", "masterpiece", "fever", "bravely", "lonely", "decay", "lantern", "branch"]}, "g4": {"lines": ["When Anna was a little girl, she lived with her grandparents in a small village. Her parents had sadly (1) __________ (умереть) when she was very young, so her grandparents decided to (2) __________ (воспитывать) her.", "Anna was a very talented artist. She loved painting and dreamed of creating a (3) __________ (шедевр) one day. Her grandfather used to tell her that she could (4) __________ (зарабатывать) a lot of money if she worked hard.", "One evening, at (5) __________ (сумерки), Anna heard a strange noise coming from the room (6) __________ (наверху). She felt a little (7) __________ (одинокая), but she wasn't afraid to investigate.", "\"Grandpa, can you come here?\" she called. \"I think there is someone in the house!\"", "Her grandfather came in and said, \"Don't (8) __________ (бояться). Everything is probably fine. Just (9) __________ (присядь) and tell me what happened.\"", "Anna explained that she had heard someone walking around. Her grandfather told her not to (10) __________ (представлять себе) terrible things.", "The following morning, Anna went to school. Her teacher asked the students to (11) __________ (подготовить) a presentation about famous artists. Anna was excited because she had recently (12) __________ (получить) a book about art from her grandmother.", "During the lesson, one of her classmates made a (13) __________ (глупый) comment about her painting. Anna wanted to (14) __________ (разозлиться), but she decided to stay calm.", "\"You shouldn't judge someone's work without knowing anything about art,\" she said (15) __________ (смело).", "Her teacher smiled and told everyone that they should (16) __________ (заботиться) about each other's feelings and (17) __________ (защищать) people who were being treated unfairly.", "Later that day, Anna felt very (18) __________ (слабая) because she hadn't eaten breakfast. Her grandmother told her that she needed to eat properly and (19) __________ (слушаться) her doctor's advice.", "Anna promised to do so. She also told her grandmother that she (20) __________ (надеяться) to become a famous artist one day.", "\"Of course you can!\" her grandmother replied. \"But remember, you may (21) __________ (ошибаться) sometimes. That's how you learn!\""], "a": [["died"], ["raise"], ["masterpiece"], ["earn"], ["twilight"], ["upstairs"], ["lonely"], ["fear"], ["take a seat"], ["imagine"], ["prepare"], ["received"], ["silly"], ["get angry"], ["bravely"], ["care"], ["protect"], ["weak"], ["obey"], ["hoped", "hopes"], ["be wrong"]], "bank": ["twilight", "earn", "silly", "protect", "take a seat", "masterpiece", "weak", "imagine", "die", "upstairs", "hope", "receive", "obey", "get angry", "prepare", "bravely", "lonely", "care", "raise", "be wrong", "fear"]}, "verbs": [{"l": ["Become", "Have", "Meet", "Find", "Lie", "Make", "Go", "Begin", "Hear", "Say", "Blow"], "r": ["Lay-lain", "Made-made", "Became-become", "Began-begun", "Went-gone", "Found-found", "Met-met", "Had-had", "Heard-heard", "Blew-blown", "Said-said"], "k": ["Became-become", "Had-had", "Met-met", "Found-found", "Lay-lain", "Made-made", "Went-gone", "Began-begun", "Heard-heard", "Said-said", "Blew-blown"]}, {"l": ["Am/is/are", "Get", "Leave", "Take", "Awake", "Stand", "Hang", "Can", "Come", "Put", "Fall"], "r": ["Hung-hung", "Left-left", "Was/were-been", "Fell-fallen", "Got-got", "Could-could", "Took-taken", "Awoke-awoken", "Stood-stood", "Put-put", "Came-come"], "k": ["Was/were-been", "Got-got", "Left-left", "Took-taken", "Awoke-awoken", "Stood-stood", "Hung-hung", "Could-could", "Came-come", "Put-put", "Fell-fallen"]}], "q": ["How did Sue and Johnsy meet and start working together?", "What happened to Johnsy?", "What was the doctor’s concern?", "Why did Johnsy count the leaves on the ivy vine?", "Did Johnsy want to live or die?", "Who was Behrman?", "What did they see in the morning when they raised a shade?", "Why did Johnsy change her mind?", "Who saved Johnsy and how?"], "plan": ["Sue and Johnsy", "Mr Pneumonia attacked Johnsy", "Doctor is worried", "Johnsy wants to die", "Ivy vine with the last leaf", "Old Behrman", "Next morning", "The last leaf inspired Johnsy to live", "Johnsy is out of danger", "Mr . Behrman’s death", "The masterpiece"]};
+const el=(tag,props={},parent)=>{const e=Object.assign(document.createElement(tag),props);if(parent)parent.append(e);return e};
+
+D.vocab.forEach(([en,ru])=>{
+  const b=el('button',{innerHTML:`<b>🔊 ${en}</b><span lang="ru">${ru}</span>`},words);
+  b.onclick=()=>{
+    if(!window.speechSynthesis)return alert('This browser cannot play audio. Try Chrome, Safari or Edge.');
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(en.replace(/smb['’]s/g,"somebody's").replace(/smb/g,'somebody').replace(/smth/g,'something').replace(/[()]/g,'').replace('- ','-'));
+    u.lang='en-GB';u.rate=slow.checked?.6:.9;
+    const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(voice)u.voice=voice;
+    b.classList.add('playing');u.onend=u.onerror=()=>b.classList.remove('playing');
+    speechSynthesis.speak(u);
+  };
+});
+
+const task=(part,title)=>{const s=el('section',{className:'task'},part);el('h3',{textContent:title},s);return s};
+
+function matching(box,m){
+  const grid=el('div',{className:'match'},box),L=el('div',{className:'col'},grid),R=el('div',{className:'col'},grid);
+  const tools=el('div',{className:'tools'},box);
+  let sel=null,n=0;
+  const score=el('span');
+  const draw=()=>{
+    L.innerHTML=R.innerHTML='';sel=null;n=0;score.textContent=`0 / ${m.l.length}`;
+    const right=m.r.map(t=>el('button',{textContent:t},R));
+    const left=m.l.map((t,i)=>{const b=el('button',{textContent:t},L);b.onclick=()=>{left.forEach(x=>x.classList.remove('sel'));sel=i;b.classList.add('sel')};return b});
+    const pair=(i,r)=>{const l=left[i];n++;l.disabled=r.disabled=true;l.classList.remove('sel');l.classList.add('done');r.classList.add('done');l.textContent=n+'. '+l.textContent;r.textContent=n+'. '+r.textContent;score.textContent=`${n} / ${m.l.length}`;sel=null};
+    right.forEach((r,j)=>r.onclick=()=>{
+      if(sel===null){score.textContent='Choose an option on the left first';return}
+      if(m.k[sel]===m.r[j])pair(sel,r);else{r.classList.add('no');setTimeout(()=>r.classList.remove('no'),600)}
+    });
+    show.onclick=()=>left.forEach((l,i)=>{if(!l.disabled)pair(i,right.find((r,j)=>!r.disabled&&m.r[j]===m.k[i]))});
+  };
+  const show=el('button',{textContent:'Show answers'},tools);
+  el('button',{textContent:'Start again',onclick:draw},tools);tools.append(score);draw();
+}
+
+function gapfill(box,g){
+  const bank=el('div',{className:'bank'},box),inputs=[];let last=null;
+  g.lines.forEach(line=>{
+    const p=el('p',{},box);
+    line.split(/_{2,}/).forEach((part,i)=>{
+      if(i){const inp=el('input',{autocomplete:'off',autocapitalize:'off',spellcheck:false},p);inp.setAttribute('aria-label','gap '+(inputs.length+1));
+        inp.onfocus=()=>last=inp;inp.oninput=()=>inp.className='';inputs.push(inp)}
+      const s=el('span',{},p);
+      s.innerHTML=part.replace(/\(([^()]*[а-яё][^()]*)\)/gi,'<b>($1)</b>');
+    });
+  });
+  g.bank.forEach(w=>el('button',{textContent:w,onclick:()=>{
+    const t=last||inputs.find(i=>!i.value);if(!t)return;
+    t.value=w;t.className='';
+    last=inputs.slice(inputs.indexOf(t)+1).find(i=>!i.value)||null;
+    if(last)last.focus({preventScroll:true});
+  }},bank));
+  const tools=el('div',{className:'tools'},box),score=el('span');
+  const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+  el('button',{textContent:'Check',onclick:()=>{let n=0;inputs.forEach((inp,i)=>{const ok=g.a[i].includes(norm(inp.value));n+=ok;inp.className=ok?'ok':inp.value?'no':''});score.textContent=`${n} / ${inputs.length} correct`}},tools);
+  el('button',{textContent:'Show answers',onclick:()=>inputs.forEach((inp,i)=>{inp.value=g.a[i][0];inp.className='ok'})},tools);
+  el('button',{textContent:'Start again',onclick:()=>{inputs.forEach(i=>{i.value='';i.className=''});last=null;score.textContent=''}},tools);
+  tools.append(score);
+}
+
+const T1='Match the phrases with their translations',T2='Match the words to create collocations',T3='Fill in the gaps with the correct words',T4='Fill in the gaps (word bank)';
+const how='Click a gap, then click a word. You can also type, and change the word form if needed.';
+[[p1,D.m1,D.c1,D.g1,D.g2],[p2,D.m2,D.c2,D.g3,D.g4]].forEach(([part,m,c,a,b])=>{
+  matching(task(part,'1. '+T1),m);
+  matching(task(part,'2. '+T2),c);
+  [[a,'3. '+T3],[b,'4. '+T4]].forEach(([g,t])=>{const s=task(part,t);el('p',{textContent:how},s);gapfill(s,g)});
+});
+
+const vs=task(p2,'5. Match the first form of irregular verbs with the second and third forms');
+D.verbs.forEach((m,i)=>{if(i)el('hr',{},vs);matching(vs,m)});
+
+const qs=el('ol',{},task(p2,'6. Answer the questions'));
+D.q.forEach(q=>{const li=el('li',{textContent:q},qs);el('textarea',{rows:2},li).setAttribute('aria-label',q)});
+
+const rs=task(p2,'7. Retell the story using the plan below');
+el('p',{textContent:'Tick each point after you have talked about it.'},rs);
+D.plan.forEach((t,i)=>{const l=el('label',{},rs);el('input',{type:'checkbox',style:'width:auto'},l);l.append(` ${i+1}. ${t}`)});
+el('textarea',{rows:6,placeholder:'Notes for your retelling'},rs);
+</script></body></html>

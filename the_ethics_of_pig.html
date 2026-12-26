@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ethics of Pig – Interactive Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3f55;--soft:#8a7f96;--blush:#fbd9e0;--mint:#d5efe2;--lav:#e4dbf6;--butter:#fff1c1;--sky:#d3e8f8;--peach:#ffdfcc;--ok:#9bd9b4;--bad:#f4a9b8;
+--serif:"Fraunces",Georgia,serif;--sans:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.55;font-size:17px;
+background:radial-gradient(circle at 8% 4%,#ffe6ec 0,transparent 34%),radial-gradient(circle at 95% 12%,#e4dbf6 0,transparent 32%),radial-gradient(circle at 20% 60%,#d5efe2 0,transparent 30%),radial-gradient(circle at 90% 85%,#fff1c1 0,transparent 30%),#fff9f6;background-attachment:fixed}
+header{text-align:center;padding:64px 20px 28px}
+h1{font-family:var(--serif);font-size:clamp(2.6rem,8vw,5rem);margin:0;font-weight:700;letter-spacing:-.02em;line-height:1}
+.sub{font-family:var(--serif);font-style:italic;color:var(--soft);font-size:1.2rem;margin:12px 0 0}
+.pig{font-size:4rem;display:inline-block;transform:rotate(-8deg);margin-bottom:6px}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff9f6cc;backdrop-filter:blur(10px);justify-content:center;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:.9rem;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+nav a.w{width:auto;padding:0 16px;border-radius:99px}
+main{max-width:1000px;margin:0 auto;padding:10px 16px 80px}
+section{border-radius:34px;padding:30px clamp(18px,4vw,40px);margin:26px 0;box-shadow:0 18px 40px -22px rgba(120,90,140,.45)}
+section h2{font-family:var(--serif);font-size:clamp(1.4rem,3.4vw,2rem);margin:0 0 6px;line-height:1.2}
+section h3{font-family:var(--serif);font-size:1.25rem;margin:26px 0 10px}
+.tag{display:inline-block;background:#ffffffaa;border-radius:99px;padding:2px 12px;font-weight:800;font-size:.85rem;margin-bottom:10px}
+.s1{background:var(--blush)}.s2{background:var(--lav)}.s3{background:var(--mint)}.s4{background:var(--butter)}.s5{background:var(--sky)}.s6{background:var(--peach)}.s7{background:var(--blush)}.s8{background:var(--mint)}.s9{background:var(--lav)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7a62b8;outline-offset:2px}
+.btn{border:0;border-radius:99px;padding:9px 20px;font-weight:800;background:#fff;box-shadow:0 6px 14px -8px rgba(80,50,100,.5);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.score{font-weight:800;margin-left:auto;background:#ffffffb0;border-radius:99px;padding:6px 16px}
+.msg{font-weight:800;min-height:1.5em}
+/* questions */
+.q{background:#ffffffb8;border-radius:22px;padding:16px 18px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+textarea{width:100%;min-height:84px;border:2px dashed #c9b9dc;border-radius:16px;padding:12px 14px;font:inherit;background:#fffdfb;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:#9a82c9;border-style:solid}
+/* vocab */
+.vl{columns:3 230px;column-gap:14px;margin-top:16px}
+.v{break-inside:avoid;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:20px;padding:12px 14px;margin:0 0 12px;transition:transform .15s}
+.v:hover{transform:rotate(-1.2deg) scale(1.02)}
+.v b{display:block;font-family:var(--serif);font-size:1.08rem;line-height:1.2}
+.v span{display:block;color:#6b5f78;font-size:.93rem;line-height:1.3;margin-top:2px}
+.v i{margin-left:auto;font-style:normal;font-size:1.2rem;opacity:.55}
+.v.on{outline:3px solid #7a62b8}
+.c0{background:#fbd9e0}.c1{background:#d5efe2}.c2{background:#e4dbf6}.c3{background:#fff1c1}.c4{background:#d3e8f8}.c5{background:#ffdfcc}
+/* match */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:10px}
+.mc{display:flex;flex-direction:column;gap:8px}
+.m{border:2px solid transparent;border-radius:16px;padding:10px 14px;text-align:left;background:#ffffffc8;font-weight:600;transition:.15s}
+.m:hover{background:#fff}
+.m.sel{border-color:#7a62b8;background:#fff;transform:scale(1.02)}
+.m.done{cursor:default;color:#3b4a40}
+.m.bad{animation:sh .4s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* gaps */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.bank span{background:#ffffffc8;border-radius:99px;padding:3px 14px;font-weight:800;font-size:.95rem}
+.gt{background:#ffffffb8;border-radius:22px;padding:14px 18px;margin:10px 0;line-height:2.2}
+.gt .n{font-weight:800;color:var(--soft)}
+.gt .h{font-size:.85rem;font-weight:800;color:#6b5f78;background:#ffffffd0;border-radius:8px;padding:0 6px}
+.g{font:inherit;font-weight:800;border:0;border-bottom:3px solid #b9a5d6;background:#fff;border-radius:10px 10px 0 0;padding:1px 8px;color:var(--ink);text-align:center;max-width:100%}
+.g.ok{border-color:#4aa876;background:#e3f6ea}.g.no{border-color:#e07088;background:#fde6ea}
+/* plan */
+details{background:#ffffffb8;border-radius:20px;margin:10px 0;padding:12px 18px}
+summary{font-weight:800;cursor:pointer;display:flex;gap:10px;align-items:center}
+details[open] summary{margin-bottom:10px}
+.ck{margin-left:auto;font-size:.9rem;font-weight:800;white-space:nowrap}
+details.dn{background:#e3f6ea}
+@media(max-width:560px){.mt{gap:8px}.m{padding:9px 10px;font-size:.93rem}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="pig" aria-hidden="true">🐷</div>
+  <h1>The Ethics of Pig</h1>
+  <p class="sub">Story questions, vocabulary and practice tasks</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section class="s1" id="t1"><span class="tag">Task 1</span>
+<h2>Read the story and answer the questions below:</h2>
+<div id="qs"></div></section>
+
+<section class="s2" id="t2"><span class="tag">Task 2</span>
+<h2>Study some useful vocabulary:</h2>
+<p style="margin:4px 0 0;color:var(--soft)">Tap any card to hear the English word.</p>
+<div class="bar"><button class="btn" id="playall">▶ Play all words</button><span class="msg" id="pmsg"></span></div>
+<div class="vl" id="vl"></div></section>
+
+<section class="s3" id="t3"><span class="tag">Task 3</span>
+<h2>Match the phrases with their translations:</h2>
+<p style="margin:4px 0 0;color:var(--soft)">Tap a phrase on the left, then its translation on the right.</p>
+<h3>Part 1</h3><div id="m3a"></div>
+<h3>Part 2</h3><div id="m3b"></div></section>
+
+<section class="s4" id="t4"><span class="tag">Task 4</span>
+<h2>Match the words to create collocations:</h2>
+<div id="m4"></div></section>
+
+<section class="s5" id="t5"><span class="tag">Task 5</span>
+<h2>Fill in the gaps with the correct words</h2>
+<div class="bank" id="b5"></div><div id="g5"></div></section>
+
+<section class="s6" id="t6"><span class="tag">Task 6</span>
+<h2>Match the words with their definitions:</h2>
+<div id="m6"></div></section>
+
+<section class="s7" id="t7"><span class="tag">Task 7</span>
+<h2>Complete the text with the correct words:</h2>
+<h3 style="margin-top:8px">Vocabulary Bank</h3>
+<div class="bank" id="b7"></div>
+<h3>The Mystery at the Circus</h3><div id="g7"></div></section>
+
+<section class="s8" id="t8"><span class="tag">Task 8</span>
+<h2>Match the first form of irregular verbs with the second and the third ones:</h2>
+<h3>Set 1</h3><div id="m8a"></div>
+<h3>Set 2</h3><div id="m8b"></div></section>
+
+<section class="s9" id="t9"><span class="tag">Task 9</span>
+<h2>Retell the story using the plan below:</h2>
+<p style="margin:4px 0 0;color:var(--soft)">Open each point, write your retelling and tick it when you are done.</p>
+<div id="plan"></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+
+/* ---------- navigation ---------- */
+const nav=$('#nav');
+for(let i=1;i<=9;i++){const a=el('a','',i);a.href='#t'+i;a.style.background=['#fbd9e0','#e4dbf6','#d5efe2','#fff1c1','#d3e8f8','#ffdfcc','#fbd9e0','#d5efe2','#e4dbf6'][i-1];nav.append(a)}
+
+/* ---------- task 1 ---------- */
+const Q=["How did Rufe feel about stealing pigs? Find evidence (parts of sentences ) in the text to explain your answer.","Why was Jeff angry at Rufe? ( p. 69)?","Did Jeff like pigs? Find evident (parts of sentences) in the text to explain your answer.","Why did Rufe look astonished ( p. 71 abst.9: \" Rufe looked astonished...\")?","Do you think that Jeff was an honest business partner himself? Why do you think so?","Do you agree that finding ah honest business partner is difficult?"];
+Q.forEach((q,i)=>{const d=el('div','q');d.append(el('p','',(i+1)+') '));d.firstChild.append(document.createTextNode(q));const t=el('textarea');t.setAttribute('aria-label','Answer to question '+(i+1));t.placeholder='Write your answer here…';d.append(t);$('#qs').append(d)});
+
+/* ---------- task 2 vocabulary + audio ---------- */
+const V=`Crime|Преступление
+To be spoiled|Быть испорченным(избалованным)
+Success|Успех
+Search|Поиск
+Steal|Красть/воровать
+Wave|Виться
+Journey|Путешествие
+Circus|Цирк
+Innocent|Невинный
+Shell|Ракушка
+Rent|Арендовать
+Boarding|Пансион
+Belong|Принадлежать
+Widow|Вдова
+Performance|Представление
+Guess|Угадать/догадаться
+Pea|Горошина
+Gather|Собираться
+Principle|Принцип
+Fall asleep|Уснуть
+Squeal|Визжать
+Honest|Честный
+Get rest|Отдыхать
+Pour|Лить/наливать
+Explain|Объяснять
+Habit|Привычка
+Cannot help doing smth|Не мочь не сделать что-то
+Distasteful|Противный
+Intelligence|Ум
+Hind|Задний
+Advertisement|Рекламное объявление
+Reward|Вознаграждение
+Fold|Сворачивать
+Pocket|Карман
+Feed|Кормить
+Peeling|Кожура
+Intend|Намереваться
+Scratch|Царапать/чесать
+Bring smb up|Воспитывать/растить кого-то
+To be fond of smb/smth|Любить что-то кого-то/испытывать симпатию
+Fearful|Бояться
+Fireplace|Камин
+Beside|Рядом
+( to be) proud of|Быть гордым за что-то/кого-то
+(to be) astonished|Быть изумленным/ошеломленным
+Genuine|Истинный
+Offer|Предлагать
+Wipe off|Потирать/протирать
+Hold|Держать
+Truck|Грузовик
+Tie|Завязать
+Tent|Палатка
+Guinea pig|Морская свинка
+Educate|Образовывать( давать образование)
+Root up|Выкопать
+Yard|Двор
+Pull out|Вытянуть/вытащить
+Fake|Подделка
+Give a kick|Дать пинка`.split('\n').map(l=>l.split('|'));
+let cur=null,stopAll=false;
+function speakable(t){return t.replace(/[()]/g,'').replace(/\bsmb\b/gi,'somebody').replace(/\bsmth\b/gi,'something').replace(/\//g,' or ').replace(/\s+/g,' ').trim()}
+function say(t,onend){
+  if(!('speechSynthesis' in window)){$('#pmsg').textContent='Your browser has no speech support.';return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(speakable(t));u.lang='en-US';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;
+  u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();speechSynthesis.speak(u)}
+const cards=V.map(([w,r],i)=>{const b=el('button','v c'+(i%6),`<div><b></b><span></span></div><i aria-hidden="true">🔊</i>`);
+  b.querySelector('b').textContent=w;b.querySelector('span').textContent=r;b.setAttribute('aria-label','Listen: '+w);
+  b.onclick=()=>{stopAll=true;mark(b);say(w,()=>b.classList.remove('on'))};$('#vl').append(b);return b});
+function mark(b){cards.forEach(c=>c.classList.remove('on'));b&&b.classList.add('on')}
+$('#playall').onclick=function(){
+  if(this.dataset.run){stopAll=true;speechSynthesis.cancel();mark();this.textContent='▶ Play all words';delete this.dataset.run;$('#pmsg').textContent='';return}
+  stopAll=false;this.dataset.run=1;this.textContent='■ Stop';let i=0;
+  const next=()=>{if(stopAll||i>=V.length){mark();this.textContent='▶ Play all words';delete this.dataset.run;$('#pmsg').textContent='';return}
+    const c=cards[i];mark(c);c.scrollIntoView({block:'center',behavior:'smooth'});$('#pmsg').textContent=(i+1)+' / '+V.length;say(V[i][0],()=>{i++;setTimeout(next,450)})};
+  next()};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ---------- generic matching ---------- */
+function match(box,pairs,rights,opts={}){
+  box=typeof box==='string'?$(box):box;
+  const map=Object.fromEntries(pairs);let sel=null,n=0;
+  const build=()=>{box.innerHTML='';sel=null;n=0;
+    const grid=el('div','mt'),L=el('div','mc'),R=el('div','mc');
+    const sc=el('span','score',`✓ 0 / ${pairs.length}`),msg=el('span','msg');
+    const mk=(txt,side)=>{const b=el('button','m');b.textContent=txt;b.dataset.v=txt;b.onclick=()=>pick(b,side);return b};
+    pairs.forEach(p=>L.append(mk(p[0],'l')));rights.forEach(r=>R.append(mk(r,'r')));
+    function pick(b,side){
+      if(b.classList.contains('done'))return;
+      if(!sel){b.classList.add('sel');sel={b,side};return}
+      if(sel.side===side){sel.b.classList.remove('sel');const same=sel.b===b;sel=null;if(!same){b.classList.add('sel');sel={b,side}}return}
+      const l=side==='l'?b:sel.b,r=side==='l'?sel.b:b;sel.b.classList.remove('sel');sel=null;
+      if(map[l.dataset.v]===r.dataset.v){[l,r].forEach(x=>{x.classList.add('done');x.style.background=`hsl(${(n*47+10)%360} 70% 88%)`;x.style.borderColor=`hsl(${(n*47+10)%360} 45% 70%)`});
+        n++;sc.textContent=`✓ ${n} / ${pairs.length}`;if(n===pairs.length)msg.textContent='🎉 All matched – great job!'}
+      else{[l,r].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450)})}}
+    grid.append(L,R);
+    const bar=el('div','bar');const rs=el('button','btn','↺ Start again');rs.onclick=build;
+    const sh=el('button','btn','Show answers');sh.onclick=()=>{L.querySelectorAll('.m').forEach(l=>{if(l.classList.contains('done'))return;const r=[...R.children].find(x=>x.dataset.v===map[l.dataset.v]);[l,r].forEach(x=>{x.classList.add('done');x.style.background=`hsl(${(n*47+10)%360} 70% 88%)`});n++});sc.textContent=`✓ ${n} / ${pairs.length}`};
+    bar.append(rs,sh,msg,sc);box.append(grid,bar)};
+  build()}
+
+/* ---------- task 3 ---------- */
+match('#m3a',[["Быть неиспорченным успехом","( to be) unspoiled by success"],["Долгий поиск","Long search"],["Невинная игра","Innocent game"],["Арендовать комнату","Rent a room"],["Принадлежать вдове","Belong to a widow"],["Обманывать толпу","Swindle the crowd"],["Цирковая афиша","Circus poster"],["Бизнес принципы","Business principles"],["Уснуть","Fall asleep"],["Наливать молоко","Pour milk"],["Стать привычкой","Become a habit"],["Противное животное","Distasteful animal"]],
+["Belong to a widow","Pour milk","Become a habit","( to be) unspoiled by success","Long search","Fall asleep","Rent a room","Distasteful animal","Swindle the crowd","Circus poster","Business principles","Innocent game"]);
+match('#m3b',[["Большой ум","Great intelligence"],["Положить в карман","Put smth in a pocket"],["Кормить свинью","Feed a pig"],["Воспитать/вырастить кого-то","Bring smb up"],["Величайшее достижение","The greatest achievement"],["Сидеть возле камина","Sit beside a fireplace"],["Посмотреть на кого-то ошеломленно","Look at smb astonished"],["Морская свинка","Guinea pig"],["Выкапывать цветы","Root up the flowers"],["Образованная свинья","Educated pig"],["Дать пинка","Give smb a kick"],["Честный партнер","Honest partner"]],
+["Guinea pig","Give smb a kick","The greatest achievement","Feed a pig","Educated pig","Sit beside a fireplace","Bring smb up","Put smth in a pocket","Honest partner","Look at smb astonished","Root up the flowers","Great intelligence"]);
+
+/* ---------- task 4 ---------- */
+match('#m4',[["Long","Search"],["Innocent","Game"],["Belong to","The widow"],["Circus","Poster"],["Fall","Asleep"],["Become","A habit"],["Great","Intelligence/achievement"],["Distasteful","Animal"],["Put it into","A pocket"],["Feed","The pig"],["Bring smb","Up"],["( to be) fond","Of"],["Sit beside","A fireplace"],["Guinea","Pig"],["Give smb","A kick"]],
+["Up","The pig","A fireplace","Game","Of","Pig","A habit","The widow","Asleep","Intelligence/achievement","Poster","A kick","A pocket","Animal","Search"]);
+
+/* ---------- task 6 ---------- */
+match('#m6',[["- the fact of getting or achieving wealth, respect, or fame","Success"],["- something that has been done or achieved through effort : a result of hard work","Achievement"],["-  a usual way of behaving : something that a person does often in a regular and repeated way","Habit"],["-an illegal act for which someone can be punished by the government","Crime"],["- to be the property of (someone) : to be owned by (someone)","Belong"],["-  the ability to learn or understand things or to deal with new or difficult situations","Intelligence"],["- to take money or property from (someone) by using lies or tricks","Swindle"],["- to take care of and teach (a child who is growing up)","Bring smb up"]],
+["Crime","Habit","Bring smb up","Intelligence","Swindle","Belong","Achievement","Success"]);
+
+/* ---------- task 8 ---------- */
+match('#m8a',[["Find","Found-found"],["Am/is /are","Was/were-been"],["Bear","Bore-born"],["Tell","Told-told"],["Say","Said-said"],["Put","Put-put"],["Begin","Began-begun"],["See","Saw-seen"],["Have","Had-had"],["Go","Went-gone"]],
+["Was/were-been","Went-gone","Said-said","Put-put","Found-found","Bore-born","Saw-seen","Told-told","Had-had","Began-begun"]);
+match('#m8b',[["Fall","Fell-fallen"],["Wake","Woke-woken"],["Bring","Brought-brought"],["Get","Got-got"],["Throw","Threw -thrown"],["Read","Read-read"],["Run","Ran-run"],["Drive","Drove-driven"],["Take","Took-taken"],["Give","Gave-given"]],
+["Threw -thrown","Got-got","Woke-woken","Drove-driven","Read-read","Brought-brought","Ran-run","Gave-given","Fell-fallen","Took-taken"]);
+
+/* ---------- gap fills ---------- */
+const norm=s=>s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function gaps(box,blocks,mode,bank){
+  box=$(box);const inputs=[];
+  blocks.forEach(html=>{const d=el('div','gt');
+    d.innerHTML=html.replace(/\{(\d*)\|([^|]*)\|([^}]*)\}/g,(m,num,hint,ans)=>`${num?`<span class="n">(${num})</span> `:''}<span data-a="${ans}" data-m="g"></span>${hint?` <span class="h">${hint}</span>`:''}`);
+    d.querySelectorAll('[data-m=g]').forEach(ph=>{let f;
+      if(mode==='select'){f=el('select','g');f.append(el('option','','…'));[...new Set(bank)].sort().forEach(w=>{const o=el('option','',w);o.value=w;f.append(o)});f.firstChild.value=''}
+      else{f=el('input','g');f.type='text';f.size=Math.max(8,ph.dataset.a.split('/')[0].length+2);f.autocomplete='off';f.spellcheck=false}
+      f.dataset.a=ph.dataset.a;f.setAttribute('aria-label','gap');inputs.push(f);ph.replaceWith(f)});
+    box.append(d)});
+  const bar=el('div','bar'),sc=el('span','score'),chk=el('button','btn','Check answers'),sh=el('button','btn','Show answers'),rs=el('button','btn','↺ Start again');
+  const ok=f=>f.dataset.a.split('/').some(a=>norm(a)===norm(f.value));
+  chk.onclick=()=>{let n=0;inputs.forEach(f=>{const g=ok(f);f.classList.toggle('ok',g);f.classList.toggle('no',!g&&f.value!=='');if(g)n++});sc.textContent=`✓ ${n} / ${inputs.length}`};
+  sh.onclick=()=>{inputs.forEach(f=>{f.value=f.dataset.a.split('/')[0];f.classList.add('ok');f.classList.remove('no')});sc.textContent=`✓ ${inputs.length} / ${inputs.length}`};
+  rs.onclick=()=>{inputs.forEach(f=>{f.value='';f.classList.remove('ok','no')});sc.textContent=''};
+  sc.className='score';sc.textContent='';bar.append(chk,sh,rs,sc);box.append(bar)}
+
+/* task 5 */
+const B5="habit success distasteful up up advertisement innocent crime of achievement circus swindle asleep yard".split(' ');
+B5.forEach(w=>$('#b5').append(el('span','',w)));$('#b5').firstChild.before(el('span','','(*2 = up used twice)')) ;$('#b5').firstChild.remove();
+B5.forEach((w,i)=>{});
+gaps('#g5',[
+"1) Last summer I decided to find a partner for my business-a man with a talent for {||crime} but not yet spoiled by {||success}.",
+"2) I never pass a {||circus} without a little {||innocent} game of shells.",
+"3) Rufe was to help me involve the people into the game and {||swindle} the crowd.",
+"4) I had just fallen {||asleep} when a loud squeal woke me.",
+"5) You know how long I've been stealing pigs. It has become a {||habit} for me.",
+"6) Anyhow, stop the squealing of this {||distasteful} animal.",
+"7) The first thing I saw in it was an {||advertisement} on the front page.",
+"8) I was brought {||up} on a farm and I'm very fond {||of} pigs.",
+"9) It was the greatest {||achievement} of my life.",
+"10) I found him rooting {||up} the flowers in my {||yard} this morning."],'select',B5);
+
+/* task 7 */
+"fake • get rest • intelligence • belong • advertisement • innocent • give a kick • journey • honest • bring somebody up • pocket • performance • crime • fall asleep • educate • success • reward • habit • guinea pig • circus • intend • explain".split(' • ').forEach(w=>$('#b7').append(el('span','',w)));
+gaps('#g7',[
+"Last weekend, our family went on a short {1|путешествие|journey} to a small town. There was a famous {2|цирк|circus} visiting the town, and we decided to watch its evening {3|представление|performance}.",
+"Before the show, we saw an interesting {4|реклама|advertisement} on a big poster. It promised an unforgettable experience and a special {5|награда|reward} for anyone who could solve a mystery.",
+"During the show, one of the performers suddenly stopped smiling. Someone had stolen his expensive watch! The police arrived and started investigating the {6|преступление|crime}.",
+"A young boy was suspected, but he insisted that he was {7|невиновный|innocent}. He said that he had seen a strange man putting something into his jacket {8|карман|pocket}.",
+"The police asked him to {9|объяснить|explain} exactly what he had seen. The boy was very {10|честный|honest} and described everything carefully.",
+"It turned out that the strange man was a professional thief. He had used a {11|поддельный|fake} ticket to enter the circus without paying.",
+"The boy's quick thinking and {12|ум|intelligence} helped the police catch the criminal. Everyone agreed that he deserved to be successful because of his courage and {13|успех|success}.",
+"After the exciting evening, we were exhausted. We needed to {14|отдохнуть|get rest}, so we went back to our hotel. My little brother was so tired that he {15|заснуть|fell asleep/fall asleep} almost immediately.",
+"The next morning, we met a woman who worked at the circus. She told us that she had been trying to {16|воспитывать|educate} young performers for many years. She believed that children should receive a good {17|образование|education/educate} and learn to be responsible.",
+"She also told us about her unusual childhood. Her parents used to {18|воспитывать кого-либо|bring somebody up/bring up} several children who wanted to become circus performers.",
+"One of the children even had a {19|морская свинка|guinea pig} as a pet, which travelled with them everywhere!",
+"Before leaving, my brother developed a new {20|привычка|habit}: he wanted to visit the circus every weekend.",
+"He said he {21|намереваться|intended/intend} become a circus performer one day. I just smiled. After all, everyone should {22|принадлежать|belong} somewhere and have a dream!"],'input');
+
+/* ---------- task 9 ---------- */
+["Searching for a business partner","Jeff was angry at Roof","The news about stealing a pig","Advertisement","Jeff tried to buy the pig","Jeff took the pig to the circus","Fake advertisement"].forEach((p,i)=>{
+  const d=el('details');const s=el('summary','',`<span></span><label class="ck"><input type="checkbox"> done</label>`);
+  s.firstChild.textContent=(i+1)+') '+p;
+  const cb=s.querySelector('input');cb.onclick=e=>{e.stopPropagation();d.classList.toggle('dn',cb.checked)};
+  const t=el('textarea');t.placeholder='Retell this part of the story…';t.setAttribute('aria-label',p);
+  d.append(s,t);$('#plan').append(d)});
+</script>
+</body>
+</html>
