@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Vocabulary and Exercises</title>
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#1d2b26;--mut:#58685f;--acc:#1f4d3f;--onacc:#fff;--water:#2b6f8e;--line:#cfd9d3;--ok:#1f6b41;--okbg:#ddf0e4;--bad:#a93a27;--badbg:#f8e1dc;--near:#8a5206;--nearbg:#faedd0;--sel:#dcebf2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1915;--card:#172420;--ink:#e6efea;--mut:#9fb2a9;--acc:#86c9ab;--onacc:#0f1915;--water:#7bb9d6;--line:#2c3f37;--ok:#8fd9ac;--okbg:#1c3a2b;--bad:#f0a193;--badbg:#412420;--near:#f0c26d;--nearbg:#3b2e14;--sel:#1d3946}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:700;line-height:1.25}
+header{background:var(--acc);color:var(--onacc);padding:28px 20px 22px}
+header div,main{max-width:900px;margin:0 auto}
+h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.3rem)}
+header p{margin:0;opacity:.9;max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.9rem}
+nav a:hover,nav a:focus-visible{background:var(--sel);outline:none}
+main{padding:18px 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:18px 18px 20px;margin:18px 0;scroll-margin-top:56px}
+h2{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;font-size:1.2rem}
+h2 b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 .95rem system-ui}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+button,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--onacc);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.score{margin-left:auto;font-weight:600;color:var(--mut)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.bank li,.bank button{background:var(--sel);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.bank button{cursor:pointer}
+.bank .used{opacity:.4;text-decoration:line-through}
+.lead{font-weight:600;margin:0 0 8px}
+/* vocab */
+.vtools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.vtools input{flex:1 1 180px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 40px 10px 14px;position:relative;cursor:pointer;background:var(--bg)}
+.card .en{font-weight:700}
+.card .ru{color:var(--mut)}
+.card .say{position:absolute;right:8px;top:8px;border:0;background:transparent;cursor:pointer;font-size:1.1rem;padding:4px}
+.hide-ru .card:not(.rev) .ru,.hide-en .card:not(.rev) .en{visibility:hidden}
+/* matching */
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.col{display:flex;flex-direction:column;gap:8px}
+.pill{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 12px;cursor:pointer}
+.pill:hover{border-color:var(--water)}
+.pill.sel{border-color:var(--water);background:var(--sel)}
+.pill.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);cursor:default}
+.pill.bad{background:var(--badbg);border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.pill.bad{animation:none}}
+/* gaps */
+.gaps{padding-left:22px}
+.gaps li{margin:10px 0;line-height:2.1}
+.story p{line-height:2.2;margin:0 0 10px}
+.story h3{font-family:Georgia,serif;margin:6px 0 10px}
+.gap{border:0;border-bottom:2px solid var(--mut);background:transparent;text-align:center;padding:1px 4px;margin:0 3px;border-radius:0}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.gap.near{border-color:var(--near);background:var(--nearbg);color:var(--near)}
+.gap.shown{border-color:var(--water);background:var(--sel)}
+.n{font-size:.8rem;color:var(--mut)}
+.h{color:var(--mut);font-size:.9rem}
+/* writing */
+textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.q{margin:0 0 16px}
+.q label{display:block;font-weight:600;margin-bottom:6px}
+.plan{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.plan h3{margin:0 0 8px;font-size:1.05rem}
+.cues{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px}
+.cues li{background:var(--sel);border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+sup{font-weight:700;font-size:.7rem;margin-left:2px;padding:0 4px;border-radius:4px}
+sup.ir{background:var(--badbg);color:var(--bad)}
+sup.rg{background:var(--okbg);color:var(--ok)}
+.pf{display:none;color:var(--water);font-style:normal;font-weight:600}
+.pf::before{content:" \2192  "}
+.pf-on .pf{display:inline}
+.bl{display:inline-block;width:3em;border-bottom:1.5px solid var(--mut);margin:0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:.92rem}
+@media (max-width:560px){.mx{gap:8px}.pill{padding:8px;font-size:.92rem}section{padding:14px 12px}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Chapter 3: Vocabulary and Exercises</h1>
+<p>Click to match, type your answers and press Check. Open answers (exercises 7 and 8) are saved in your browser as you type.</p>
+</div></header>
+<nav aria-label="Exercises">
+<a href="#e1">1 Vocabulary</a><a href="#e2">2 Phrases</a><a href="#e3">3 Collocations</a><a href="#e4">4 Gaps</a><a href="#e5">5 Text</a><a href="#e6">6 Irregular verbs</a><a href="#e7">7 Questions</a><a href="#e8">8 Retelling</a>
+</nav>
+<main>
+
+<section id="e1"><h2><b>1</b>Vocabulary list</h2>
+<div class="vtools">
+<input id="vq" type="search" placeholder="Search a word" aria-label="Search vocabulary">
+<button class="btn alt" data-m="">Show both</button>
+<button class="btn alt" data-m="hide-ru">Hide Russian</button>
+<button class="btn alt" data-m="hide-en">Hide English</button>
+</div>
+<div class="grid" id="vgrid"></div>
+<p class="h" style="margin:12px 0 0">In test mode, click a card to reveal the hidden side. Use 🔊 to hear the English word.</p>
+</section>
+
+<section id="e2"><h2><b>2</b>Match the phrases with their translations</h2>
+<div class="mx" id="m2"></div></section>
+
+<section id="e3"><h2><b>3</b>Match the words to create collocations</h2>
+<div class="mx" id="m3"></div></section>
+
+<section id="e4"><h2><b>4</b>Fill in the gaps with the missing words</h2>
+<ul class="bank" id="b4"></ul>
+<ol class="gaps" id="g4"></ol></section>
+
+<section id="e5"><h2><b>5</b>Complete the text with the words from the vocabulary bank. Use each word only once.</h2>
+<p class="lead">Vocabulary Bank <span class="h">(click a word to place it in the next empty gap)</span></p>
+<ul class="bank" id="b5"></ul>
+<div class="story" id="g5"></div></section>
+
+<section id="e6"><h2><b>6</b>Match the first forms of irregular verbs with the second and the third ones</h2>
+<div class="mx" id="m6"></div></section>
+
+<section id="e7"><h2><b>7</b>Answer the questions</h2>
+<div id="qs"></div></section>
+
+<section id="e8"><h2><b>8</b>Retell the chapter, using the following plan</h2>
+<div class="legend"><span><sup class="ir">!</sup> irregular verb</span><span><sup class="rg">r</sup> regular verb</span>
+<label><input type="checkbox" id="pf"> Show past forms (hint)</label></div>
+<div id="plan"></div></section>
+
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+const store={get(k){try{return localStorage.getItem('ch3:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ch3:'+k,v)}catch(e){}}};
+
+function tools(sec,o){
+  const t=el('div','tools');
+  if(o.check){const b=el('button','btn','Check');b.onclick=o.check;t.append(b)}
+  const s=el('button','btn alt','Show answers');s.onclick=o.show;
+  const r=el('button','btn alt','Reset');r.onclick=o.reset;
+  const sc=el('span','score','');sc.setAttribute('aria-live','polite');
+  t.append(s,r,sc);sec.append(t);return sc;
+}
+
+/* 1 Vocabulary */
+const V=[["Go out","Выйти"],["Follow","Следовать за кем-то"],["Cave","Пещера"],["Feel safe","Чувствовать себя в безопасности"],["Hope","Надеяться"],["Take smb’s eyes away","Отвести взгляд"],["Suddenly","Вдруг"],["Loud","Громкий"],["Shout","Крик"],["Quiet","Тихий"],["Sound","Звук"],["Shoot","Стрелять"],["Difficult","Трудный/сложный"],["Waterfall","Водопад"],["Climb up","Взбираться"],["Cliff","Скала"],["Knife","Нож"],["Pull back","Оттягивать"],["Fire","Стрелять"],["Come out","Выходить"],["Enemy","Враг"],["Send","Отправлять/посылать"],["Go away","Уходить"],["Leave","Покидать/оставлять/уходить"],["Tomahawk","Томагавк (оружие индейцев)"]];
+const vg=$('#vgrid');
+V.forEach(([en,ru])=>{
+  const c=el('div','card',`<span class="en">${esc(en)}</span><span class="ru">${esc(ru)}</span>`);
+  c.tabIndex=0;
+  const say=el('button','say','🔊');say.type='button';say.title='Listen';say.setAttribute('aria-label','Listen: '+en);
+  say.onclick=e=>{e.stopPropagation();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(en);u.lang='en-US';speechSynthesis.speak(u)}catch(x){}};
+  c.append(say);
+  const tg=()=>c.classList.toggle('rev');
+  c.onclick=tg;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};
+  vg.append(c);
+});
+$$('.vtools [data-m]').forEach(b=>b.onclick=()=>{vg.className='grid '+b.dataset.m;$$('.card',vg).forEach(c=>c.classList.remove('rev'))});
+$('#vq').oninput=e=>{const q=norm(e.target.value);$$('.card',vg).forEach((c,i)=>c.style.display=norm(V[i].join(' ')).includes(q)?'':'none')};
+
+/* matching exercises */
+function matchEx(root,L,R,key){
+  const sec=root.closest('section'),lc=el('div','col'),rc=el('div','col');
+  let sl=null,sr=null;const done=new Set();
+  const mk=(t,side,i)=>{const b=el('button','pill',esc(t));b.type='button';b.onclick=()=>pick(side,i);return b};
+  const lb=L.map((t,i)=>mk(t,'L',i)),rb=R.map((t,i)=>mk(t,'R',i));
+  lc.append(...lb);rc.append(...rb);root.append(lc,rc);
+  const upd=()=>sc.textContent=done.size+' / '+L.length+' matched';
+  const lock=(l)=>{[lb[l],rb[key[l]]].forEach(b=>{b.className='pill ok';b.disabled=true});done.add(l)};
+  function pick(side,i){
+    if(side==='L'){if(sl!==null)lb[sl].classList.remove('sel');sl=sl===i?null:i;if(sl!==null)lb[sl].classList.add('sel')}
+    else{if(sr!==null)rb[sr].classList.remove('sel');sr=sr===i?null:i;if(sr!==null)rb[sr].classList.add('sel')}
+    if(sl===null||sr===null)return;
+    const l=sl,r=sr;sl=sr=null;
+    if(key[l]===r){lock(l);upd()}
+    else{[lb[l],rb[r]].forEach(b=>b.className='pill bad');setTimeout(()=>{[lb[l],rb[r]].forEach(b=>{if(!b.disabled)b.className='pill'})},500)}
+  }
+  const sc=tools(sec,{
+    show(){L.forEach((_,i)=>{if(!done.has(i))lock(i)});upd()},
+    reset(){done.clear();sl=sr=null;[...lb,...rb].forEach(b=>{b.className='pill';b.disabled=false});upd()}
+  });
+  upd();
+}
+matchEx($('#m2'),["Внутри пещеры","бояться","Развести костер","Чувствовать себя в безопасности","Отвести взгляд","Громкие и злые крики","Следовать за кем-либо","Убить врагов","Забраться на скалу над водопадом","Выйти из пещеры"],
+ ["Come out of the cave","Kill enemies","Loud and angry shouts","Follow smb","Inside the cave","Climb up the cliff above the waterfall","Feel safe","(to be) afraid of","Make a fire","Take smb’s eyes away from"],
+ [4,7,8,6,9,2,3,1,5,0]);
+matchEx($('#m3'),["come","loud","to be afraid","climb","kill","take smb’s eyes"],
+ ["Away from","Out of the cave","Up the cliff","Of","And angry shouts","enemies"],[1,4,3,2,5,0]);
+matchEx($('#m6'),["Go","Take","Feel","Make","Say","Give","Can","Hear","To be (am/is/are)","Tell","Shoot","See","Fight","Cut","Fall","Run","Come","Speak"],
+ ["Was/were-been","Spoke-spoken","Went-gone","Fell-fallen","Felt-felt","Came-come","Took-taken","Made-made","Shot-shot","Said-said","Gave-given","Ran-run","Told-told","Could-could","Saw-seen","Cut-cut","Fought-fought","Heard-heard"],
+ [2,6,4,7,9,10,13,17,0,12,8,14,16,15,3,11,5,1]);
+
+/* gap-fill exercises: [n:answer|alt~almost] */
+function gapEx(root,html,bank,clickable){
+  const sec=root.closest('section');
+  root.innerHTML=html.replace(/\[(?:(\d+):)?([^\]]+)\]/g,(m,n,a)=>{
+    const [main,near='']=a.split('~'),len=Math.max(...main.split('|').map(x=>x.length));
+    return (n?`<span class="n">(${n})</span>`:'')+`<input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${len+3}ch" data-a="${main}" data-n="${near}" aria-label="gap ${n||''}">`;
+  }).replace(/\(([\u0400-\u04FF ]+)\)/g,'<span class="h">($1)</span>');
+  const ins=$$('input',root);let last=null;
+  const used=()=>{const v=new Set(ins.map(i=>norm(i.value)));$$(bank.querySelector('button')?'button':'li',bank).forEach(c=>c.classList.toggle('used',v.has(norm(c.dataset.w))||(c.dataset.w==='hope'&&v.has('hopes'))))};
+  ins.forEach(i=>{i.oninput=()=>{i.className='gap';sc.textContent='';used()};i.onfocus=()=>last=i});
+  const clear=()=>{ins.forEach(i=>{i.value='';i.className='gap'});sc.textContent='';used()};
+  const sc=tools(sec,{
+    check(){let ok=0,nr=0,bad=0;ins.forEach(i=>{const v=norm(i.value);if(!v){i.className='gap';return}
+      if(i.dataset.a.split('|').includes(v)){i.className='gap ok';ok++}
+      else if(i.dataset.n&&i.dataset.n.split('|').includes(v)){i.className='gap near';i.title='Almost: check the word form';nr++}
+      else{i.className='gap bad';bad++}});
+      sc.textContent=ok+' / '+ins.length+' correct'+(nr?' ('+nr+' almost: check the word form)':'')},
+    show(){ins.forEach(i=>{i.value=i.dataset.a.split('|')[0];i.className='gap shown'});used();sc.textContent='Answers shown'},
+    reset:clear
+  });
+  if(clickable)$$('button',bank).forEach(b=>b.onclick=()=>{
+    const t=(last&&!last.value)?last:ins.find(i=>!i.value);if(!t)return;
+    t.value=b.dataset.w;t.className='gap';t.focus();last=null;used()});
+}
+const fillBank=(ul,words,btn)=>{words.forEach(w=>{const n=el(btn?'li':'li','');n.dataset.w=w;if(btn){const b=el('button','',w);b.type='button';b.dataset.w=w;n.style.cssText='padding:0;background:none;border:0';n.append(b)}else n.textContent=w;ul.append(n)})};
+fillBank($('#b4'),["Go away","take away","inside","come out","safe","cliff","climb up","dangerous"]);
+gapEx($('#g4'),
+ ["[inside] the cave the girls feel [safe].",
+  "He saw her long black hair and her dark eyes and couldn’t [take] his eyes [away] from her.",
+  "Then the four other Hurons [climbed|climb] [up] the [cliff] above the waterfall.",
+  "Cora [came|comes|come] [out] of the cave.",
+  "We cannot [go] [away] and leave two young women in this [dangerous] place."].map(s=>'<li>'+s+'</li>').join(''),$('#b4'),false);
+fillBank($('#b5'),["cliff","suddenly","enemy","quiet","climb","waterfall","safe","shout","difficult","follow","cave","hope","loud"],true);
+gapEx($('#g5'),
+ `<h3>A Dangerous Adventure</h3>
+<p>Last weekend, Tom and his friends went on an adventure in the mountains.</p>
+<p>First, they decided to [1:follow] (следовать за) a narrow path through the forest. After an hour, they found a dark [2:cave] (пещера) between some rocks.</p>
+<p>They wanted to explore it, but Tom was a little afraid. He hoped they would be [3:safe] (в безопасности) inside.</p>
+<p>Suddenly, they heard a [4:loud] (громкий) noise. Everyone stopped and listened. Tom wanted to [5:shout] (кричать), but his friends told him to stay [6:quiet] (тихим).</p>
+<p>They went outside and saw a beautiful [7:waterfall] (водопад) nearby. The water was falling from a high [8:cliff] (утёс).</p>
+<p>They decided to [9:climb] (взбираться) up the mountain to get a better view. It was very [10:difficult] (трудный), but they didn’t give up.</p>
+<p>[11:suddenly] (внезапно), they saw a strange man behind a tree. He looked like an [12:enemy] (враг), but he was actually a friendly traveller!</p>
+<p>Tom [13:hopes~hope] (надеется) that they will have another exciting adventure soon.</p>`,$('#b5'),true);
+
+/* 7 Questions */
+["Who was there when Hawkey stopped the canoe?","Where did Duncan take the girls?","What did Cora look like?","How did the Hurons cross the waterfall?","What did Cora want the men to do?"].forEach((q,i)=>{
+  const d=el('div','q',`<label for="q${i}">${i+1}) ${q}</label><textarea id="q${i}" data-k="q${i}"></textarea>`);$('#qs').append(d)});
+
+/* 8 Retelling plan: {verb|r or !|past form} */
+const P=[
+["A safe place",["{stop|r|stopped}__","{go|!|went} out","to be there","{take|!|took} ____","{feel|!|felt} safe","{make|!|made} a fire","{look|r|looked} at__","{look|r|looked}___","not {to be|!|was not / were not} afraid___"]],
+["Uncas fell in love with Cora",["{give|!|gave} some food","{can|!|could} speak__","look at___","{stay|r|stayed} at__","{see|!|saw} ___","{cannot|!|could not} take away___"]],
+["The fight with Hurons",["{hear|!|heard} ___","{to be|!|was / were} quiet","{listen|r|listened}__","{there are|!|there were}__","go to sleep","not sleep","{listen|r|listened}","{start|r|started} to shoot___","{shoot|!|shot} back and {kill|r|killed}___","{follow|r|followed}__","{to be|!|was} difficult","{to be|!|was} dark","{see|!|saw} the heads of___","{to be|!|were} fast and dangerous","{there is|!|there was} a waterfall","{climb|r|climbed} up the cliff","{can|!|could} shoot___","{kill|r|killed}____","{fight|!|fought} with one Huron","{to be|!|was} afraid","{cut|!|cut} the Huron’s arm","{fall|!|fell} ___","{run|!|ran} quickly","{fire|r|fired} ___"]],
+["Chingachgook and Hawkeye swam away",["{come|!|came} out__","enemies would kill","{go|!|went} to her father","{cannot|!|could not} go away","{take|!|took} his knife","{jump|r|jumped} into","{start|r|started} to swim","{follow|r|followed} him"]]];
+const cue=s=>esc(s).replace(/\{([^|}]+)\|(r|!)\|([^}]+)\}/g,(m,w,t,p)=>`${w}<sup class="${t==='r'?'rg':'ir'}">${t}</sup><i class="pf">${p}</i>`).replace(/_{2,}/g,'<span class="bl"></span>');
+P.forEach(([t,c],i)=>{
+  const d=el('div','plan',`<h3>${i+1}) ${esc(t)}</h3><ul class="cues">${c.map(x=>'<li>'+cue(x)+'</li>').join('')}</ul><textarea data-k="r${i}" style="min-height:${i==2?150:100}px" aria-label="Your retelling: ${esc(t)}"></textarea>`);
+  $('#plan').append(d)});
+$('#pf').onchange=e=>$('#plan').classList.toggle('pf-on',e.target.checked);
+
+/* save open answers */
+$$('textarea[data-k]').forEach(t=>{const v=store.get(t.dataset.k);if(v)t.value=v;t.oninput=()=>store.set(t.dataset.k,t.value)});
+</script>
+</body>
+</html>
